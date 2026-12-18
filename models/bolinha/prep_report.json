@@ -1,0 +1,64 @@
+{
+  "character": "bolinha",
+  "source": "models_source/Bolinha.fbx",
+  "source_sha256": "b5ab4a7ca87c9a1afb8384601e0b044fdbd4c807fa881aa250ec0a25cd4a4e42",
+  "original": {
+    "tris": 831306,
+    "verts": 415363,
+    "bbox_min": [
+      -0.8015,
+      -0.7084,
+      -0.952
+    ],
+    "bbox_max": [
+      0.8014,
+      0.7092,
+      0.9508
+    ],
+    "size": [
+      1.6029,
+      1.4176,
+      1.9028
+    ],
+    "has_uv": true,
+    "signed_volume": 1.5281,
+    "connected_components": 1,
+    "largest_components": [
+      415363
+    ],
+    "negative_scale": false,
+    "rotation_euler_deg": [
+      -0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "derived": {
+    "tris": 60000,
+    "verts": 29710,
+    "bbox_min": [
+      -0.8012,
+      -0.7089,
+      -0.0001
+    ],
+    "bbox_max": [
+      0.8017,
+      0.7095,
+      1.9029
+    ],
+    "size": [
+      1.6028,
+      1.4183,
+      1.9029
+    ],
+    "has_uv": true,
+    "signed_volume": 1.52639,
+    "decimate_ratio": 0.07218,
+    "connected_components": 1
+  },
+  "outputs": {
+    "bolinha_prep.blend": 11848496,
+    "bolinha_preview.glb": 2207116
+  },
+  "seconds": 25.0
+}

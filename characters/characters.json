@@ -5,7 +5,8 @@
     "Cadastro canônico do elenco. A fonte de verdade visual são SEMPRE as imagens em references/originals/; as descrições abaixo são observações escritas a partir delas e não as substituem.",
     "Nenhum campo de aparência, uniforme ou proporção pode ser alterado sem autorização explícita do responsável (ver CLAUDE.md e governance/AUTHORIZATIONS.md).",
     "Proporções (altura em cabeças, razão cabeça/corpo, etc.) ainda NÃO foram medidas nem aprovadas: ficam como 'pending_model_sheet' até a etapa de model sheet ser aprovada.",
-    "TODOS os personagens precisam ter perna dominante definida (regra do responsável, 2026-12-18). Apenas o Rody está definido; os demais ficam 'pending_user_definition' e NÃO podem ser animados até o responsável decidir. Nada foi presumido."
+    "TODOS os personagens precisam ter perna dominante definida (regra do responsável, 2026-12-18). Apenas o Rody está definido; os demais ficam 'pending_user_definition' e NÃO podem ser animados até o responsável decidir. Nada foi presumido.",
+    "Lateralidade de futebol (dominant_leg): left | right | ambidextrous | pending_user_definition; é distinta de dominant_hand. Nome oficial do personagem robô: 'Robot' (id permanente 'robo')."
   ],
   "canonical_cast": [
     "rody",
@@ -47,16 +48,22 @@
         "notes": "Voz não definida. Nenhuma voz será escolhida sem aprovação."
       },
       "model_3d": {
-        "status": "source_received_not_approved",
+        "status": "derived_prepared_rig_partial_not_approved",
         "path": "models/rody/",
         "source": "models_source/Rody.fbx",
         "issues": [
-          "malha estática única com ~953 mil polígonos (inviável para animar/renderizar episódios)",
-          "sem esqueleto/rig e sem animação",
-          "fidelidade às referências NÃO aprovada"
-        ]
+          "60k tris derivado; rig humanoide: pernas/tronco/cabeça ok; braços inutilizáveis (mãos fundidas ao calção)",
+          "fidelidade visual ainda NÃO aprovada",
+          "expressões faciais não iniciadas"
+        ],
+        "derived": {
+          "glb_preview": "models/rody/rody_preview.glb",
+          "rigged_blend": "models/rody/rody_rigged.blend",
+          "reports": "models/rody/prep_report.json, rig_report.json"
+        }
       },
-      "dominant_leg": "left"
+      "dominant_leg": "left",
+      "dominant_hand": "left"
     },
     "bolinha": {
       "display_name": "Bolinha",
@@ -81,19 +88,25 @@
         "notes": "Voz não definida."
       },
       "model_3d": {
-        "status": "source_received_not_approved",
+        "status": "derived_prepared_rigged_not_approved",
         "path": "models/bolinha/",
         "source": "models_source/Bolinha.fbx",
         "issues": [
-          "malha estática única com ~831 mil polígonos (inviável para animar/renderizar episódios)",
-          "sem esqueleto/rig e sem animação",
-          "fidelidade às referências NÃO aprovada"
-        ]
+          "rig de bola testado com braços; pernas precisam de teste com movimento real",
+          "fidelidade visual ainda NÃO aprovada (brilho dourado ausente no modelo)",
+          "expressões faciais não iniciadas"
+        ],
+        "derived": {
+          "glb_preview": "models/bolinha/bolinha_preview.glb",
+          "rigged_blend": "models/bolinha/bolinha_rigged.blend",
+          "reports": "models/bolinha/prep_report.json, rig_report.json"
+        }
       },
-      "dominant_leg": "pending_user_definition"
+      "dominant_leg": "pending_user_definition",
+      "dominant_hand": "pending_user_definition"
     },
     "robo": {
-      "display_name": "Robô",
+      "display_name": "Robot",
       "role": "Personagem robô companheiro",
       "kind": "robot",
       "locked_traits": {},
@@ -119,7 +132,8 @@
         "status": "not_started",
         "path": "models/robo/"
       },
-      "dominant_leg": "pending_user_definition"
+      "dominant_leg": "pending_user_definition",
+      "dominant_hand": "pending_user_definition"
     },
     "max": {
       "display_name": "Max",
@@ -148,7 +162,8 @@
         "status": "not_started",
         "path": "models/max/"
       },
-      "dominant_leg": "pending_user_definition"
+      "dominant_leg": "pending_user_definition",
+      "dominant_hand": "pending_user_definition"
     },
     "professor_leo": {
       "display_name": "Professor Leo",
@@ -176,7 +191,8 @@
         "status": "not_started",
         "path": "models/professor_leo/"
       },
-      "dominant_leg": "pending_user_definition"
+      "dominant_leg": "pending_user_definition",
+      "dominant_hand": "pending_user_definition"
     },
     "luna": {
       "display_name": "Luna",
@@ -204,7 +220,8 @@
         "status": "not_started",
         "path": "models/luna/"
       },
-      "dominant_leg": "pending_user_definition"
+      "dominant_leg": "pending_user_definition",
+      "dominant_hand": "pending_user_definition"
     },
     "tico": {
       "display_name": "Tico",
@@ -232,7 +249,8 @@
         "status": "not_started",
         "path": "models/tico/"
       },
-      "dominant_leg": "pending_user_definition"
+      "dominant_leg": "pending_user_definition",
+      "dominant_hand": "pending_user_definition"
     }
   },
   "unregistered_references": {},

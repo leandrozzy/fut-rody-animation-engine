@@ -1,0 +1,44 @@
+name: Pipeline de modelos (preparar, rigar, testar poses)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["engine/model_prep.py", "engine/rig_auto.py", "engine/pose_test.py", ".github/workflows/model-pipeline.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  models:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - run: python3 -I tools/refs.py verify
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/fut-rody/blender
+          key: blender-4.2.9-linux-x64
+      - id: blender
+        run: echo "bin=$(tools/setup_blender.sh)" >> "$GITHUB_OUTPUT"
+      - name: Preparar, rigar e testar poses (Rody e Bolinha)
+        run: |
+          B="${{ steps.blender.outputs.bin }}"; mkdir -p out
+          for p in "rody Rody humanoid" "bolinha Bolinha ball"; do set -- $p
+            "$B" -b -noaudio --python engine/model_prep.py -- --char $1 --src models_source/$2.fbx --out out/$1
+            "$B" -b -noaudio --python engine/rig_auto.py -- --char $1 --type $3 --blend out/$1/$1_prep.blend --out out/$1
+            "$B" -b -noaudio --python engine/pose_test.py -- --blend out/$1/$1_rigged.blend --out out/$1 --type $3
+          done
+          rm -f out/*/*_prep.blend
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fut-rody-model-pipeline
+          path: out/
+          if-no-files-found: error
+          retention-days: 30

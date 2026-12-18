@@ -11,6 +11,6 @@ def assert_no_mirror(objects):
 def require_dominant_leg(registry, char_id):
     """Bloqueia animar/rigar personagem sem perna dominante definida pelo responsável."""
     leg = registry["characters"][char_id].get("dominant_leg")
-    if leg not in ("left", "right"):
+    if leg not in ("left", "right", "ambidextrous"):
         raise RuntimeError(f"{char_id}: perna dominante não definida pelo responsável (valor: {leg!r})")
     return leg

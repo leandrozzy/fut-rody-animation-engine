@@ -151,7 +151,7 @@ def cmd_verify():
     pending = []
     for cid in cast:
         leg = reg["characters"].get(cid, {}).get("dominant_leg")
-        if leg not in ("left", "right", "pending_user_definition"):
+        if leg not in ("left", "right", "ambidextrous", "pending_user_definition"):
             errors.append(f"{cid}: 'dominant_leg' ausente ou inválida ({leg!r})")
         elif leg == "pending_user_definition":
             pending.append(cid)

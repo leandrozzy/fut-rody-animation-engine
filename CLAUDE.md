@@ -8,14 +8,16 @@ Regras permanentes. Valem para toda sessão, sem exceção, salvo mudança expl�
 - Idioma da conversa e dos documentos: **português do Brasil**. Identificadores de código em inglês.
 
 ## Etapas e aprovação
-- Trabalhar **por etapas**. Ao concluir uma etapa, **parar e aguardar aprovação** do responsável. Não iniciar a seguinte por conta própria.
-- **Etapa 1 (concluída com os ajustes de 2026-12-18, aguardando aprovação):** referências imutáveis, cadastro, estrutura, Blender headless, workflow de teste.
-- **Proibido, até ordem expressa:** aplicativo, interface, APK, site.
+- Trabalhar por etapas/pacotes. A partir de 2026-12-18 o proprietário autorizou seguir sem aprovação a cada etapa (ver abaixo); decisões artísticas e aprovações de fidelidade continuam exigindo o proprietário.
+- **Etapa 1 (concluída):** referências imutáveis, cadastro, estrutura, Blender headless, workflow de teste.
+- **Autorizado expressamente em 2026-12-18:** desenvolver o aplicativo Android **FUT RODY AI STUDIO**, backend, workers e produção de vídeo (especificação em `docs/ESPECIFICACAO_STUDIO.md`). Execução em **pacotes de trabalho** ordenados por dependência, com testes internos; só interromper o proprietário para autorização, credencial, contratação ou decisão artística indispensável. Planejamento/progresso/decisões ficam em `docs/PLANO.md`, `docs/PROGRESSO.md`, `docs/DECISOES.md`, para continuar em novas sessões.
+- **Serviços pagos ou com credencial** (ElevenLabs, nuvem GPU, armazenamento, Supabase etc.): só com autorização expressa; reaproveitar projetos Supabase existentes do proprietário, nunca criar novo sem pedir.
 - Não criar Pull Request sem pedido explícito. Desenvolver na branch designada para a sessão.
 
 ## Personagens (elenco canônico)
-Rody, Bolinha, Luna, Robô, Max, Professor Leo e Tico (goleiro). Cadastro em `characters/characters.json`.
+Rody, Bolinha, Luna, Robot, Max, Professor Leo e Tico (goleiro). Usar exatamente esses nomes. Cadastro em `characters/characters.json`.
 - **Rody é obrigatoriamente CANHOTO: perna dominante ESQUERDA** (e mão esquerda) em rig, animação, cena e QA.
+- **Lateralidade de futebol** (perna) é por personagem: `left` (canhoto), `right` (destro) ou `ambidextrous`; **distinta da lateralidade da mão** (`dominant_hand`). Validar por ossos/pés/contato real com a bola, nunca pela posição na tela.
 - **Todo personagem precisa ter perna dominante definida.** Só o Rody está definido; os demais ficam `pending_user_definition` e **não podem ser rigados/animados** até o responsável decidir. Nunca presumir. Use `engine/guards.py::require_dominant_leg`.
 - **Proibido espelhar** (escala negativa, flip de rig/animação/render) qualquer personagem: tornaria Rody destro e inverteria logotipos. Use `engine/guards.py`.
 - **Nenhuma aparência, uniforme ou proporção pode ser alterada sem autorização explícita** do responsável, registrada antes em `governance/AUTHORIZATIONS.md`. Isso inclui cores, penteado, logotipo, acessórios, escala e proporções entre personagens.
