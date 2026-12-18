@@ -102,7 +102,7 @@ fun Characters() {
     suspend fun reload() { list = Api.call("GET", "/api/characters").arr().list(); sel = sel?.let { s -> list.firstOrNull { it.getString("id") == s.getString("id") } } }
     LaunchedEffect(Unit) { reload() }
     if (sel == null) LazyColumn(verticalArrangement = Arrangement.spacedBy(6.dp)) { items(list) { c ->
-        Card(Modifier.fillMaxWidth(), onClick = { sel = c }) { Column(Modifier.padding(12.dp)) {
+        Card(onClick = { sel = c }, modifier = Modifier.fillMaxWidth()) { Column(Modifier.padding(12.dp)) {
             Text(c.getString("name"), style = MaterialTheme.typography.titleMedium)
             Text("Perna: ${c.optString("dominant_leg")} • Altura: ${c.opt("height_m").takeIf { it != JSONObject.NULL } ?: "—"} • Voz: ${c.opt("voice_id").takeIf { it != JSONObject.NULL } ?: "—"}")
         } } } }
@@ -207,7 +207,7 @@ fun Library(open: (JSONObject) -> Unit) {
     var eps by remember { mutableStateOf(listOf<JSONObject>()) }
     LaunchedEffect(Unit) { eps = Api.call("GET", "/api/episodes").arr().list() }
     LazyColumn(verticalArrangement = Arrangement.spacedBy(6.dp)) { items(eps) { e ->
-        Card(Modifier.fillMaxWidth(), onClick = { if (e.optString("status") == "done") open(e) }) { Column(Modifier.padding(12.dp)) {
+        Card(onClick = { if (e.optString("status") == "done") open(e) }, modifier = Modifier.fillMaxWidth()) { Column(Modifier.padding(12.dp)) {
             Text("T${e.optInt("season")}E${e.optInt("number")} — ${e.optJSONObject("plot")?.optString("title") ?: e.optString("idea").take(40)}"); Text("${e.optInt("duration_s")}s • ${e.optString("status")}") } } } }
 }
 
