@@ -1,0 +1,109 @@
+{
+ "t_offset": 0,
+ "episode_duration": 30,
+ "quality": "1080x1920@30",
+ "extras": [],
+ "scenario": {
+  "id": "campo_bairro"
+ },
+ "voice_providers": {
+  "piper_models": "VOICES_DIR"
+ },
+ "characters": {
+  "rody": {
+   "height_m": 1.3,
+   "dominant_leg": "left",
+   "voice_id": "piper:crianca_m_jeff"
+  },
+  "bolinha": {
+   "height_m": 0.95,
+   "dominant_leg": "right",
+   "voice_id": "piper:animada_bolinha"
+  }
+ },
+ "spec": {
+  "idx": 0,
+  "duration_s": 30,
+  "summary": "Rody e Bolinha treinam passes e Rody marca de esquerda",
+  "location": "campo",
+  "characters": [
+   "rody",
+   "bolinha"
+  ],
+  "beats": [
+   {
+    "t": 0.5,
+    "type": "talk",
+    "actor": "rody",
+    "to_actor": "bolinha",
+    "text": "Oi! Eu sou o Rody. Bora treinar, Bolinha?",
+    "emotion": "animado"
+   },
+   {
+    "t": 4.2,
+    "type": "talk",
+    "actor": "bolinha",
+    "to_actor": "rody",
+    "text": "Bora! Passa a bola pra mim!",
+    "emotion": "alegre"
+   },
+   {
+    "t": 7.5,
+    "type": "pass",
+    "actor": "rody",
+    "to_actor": "bolinha"
+   },
+   {
+    "t": 10.5,
+    "type": "pass",
+    "actor": "bolinha",
+    "to_actor": "rody"
+   },
+   {
+    "t": 11.6,
+    "type": "talk",
+    "actor": "rody",
+    "text": "Agora é a hora!",
+    "emotion": "empolgado"
+   },
+   {
+    "t": 14.5,
+    "type": "shot",
+    "actor": "rody"
+   },
+   {
+    "t": 15.4,
+    "type": "celebrate",
+    "actor": "rody"
+   },
+   {
+    "t": 15.6,
+    "type": "celebrate",
+    "actor": "bolinha"
+   },
+   {
+    "t": 15.8,
+    "type": "talk",
+    "actor": "rody",
+    "text": "Golaço de esquerda!",
+    "emotion": "empolgado"
+   },
+   {
+    "t": 19.5,
+    "type": "talk",
+    "actor": "bolinha",
+    "to_actor": "rody",
+    "text": "Foi lindo, Rody! Você é demais!",
+    "emotion": "alegre"
+   },
+   {
+    "t": 24.0,
+    "type": "talk",
+    "actor": "rody",
+    "to_actor": "bolinha",
+    "text": "Amanhã tem mais treino!",
+    "emotion": "feliz"
+   }
+  ]
+ }
+}

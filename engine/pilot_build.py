@@ -155,6 +155,13 @@ class Actor:
         for b in self.rig.pose.bones: b.rotation_mode = "XYZ"; b.rotation_euler = (0, 0, 0)
         self.amap = {}; self.calibrate()
 
+    def head(self, name):
+        dg = bpy.context.evaluated_depsgraph_get(); r = self.rig.evaluated_get(dg)
+        return r.matrix_world @ r.pose.bones[name].head
+    def surface_gap(self, name, center, radius):
+        """Distância real da SUPERFÍCIE da bola ao segmento do osso do pé (m); 0 = tocando."""
+        a, b, c = np.array(self.head(name)), np.array(self.tail(name)), np.array(center); ab = b - a
+        t = float(np.clip(np.dot(c - a, ab) / max(np.dot(ab, ab), 1e-9), 0, 1)); return max(0.0, float(np.linalg.norm(c - (a + t * ab))) - radius)
     def tail(self, name):
         dg = bpy.context.evaluated_depsgraph_get(); r = self.rig.evaluated_get(dg)
         return r.matrix_world @ r.pose.bones[name].tail
@@ -304,8 +311,11 @@ def main():
             if t >= cel.get(c, (1e9, 1e9))[0]: want = 0.0 if c == "rody" or True else 0.0   # comemoração: de frente para a câmera (-Y)
             elif sp > 0.35: want = math.atan2(vel[0], -vel[1])
             else: want = yaw[c]
+            fw = next((w for w in plan.get("face", []) if w["actor"] == c and w["t0"] <= t < w["t1"]), None)
+            if fw and t < cel.get(c, (1e9, 1e9))[0]:
+                tp, _ = hermite_path(path[fw["target"]], t); want = math.atan2(tp[0] - pos[0], -(tp[1] - pos[1]))
             kk = next((k for k in kicks if k["actor"] == c and abs(t - k["t_kick"]) < 0.5), None)
-            if kk and not (t >= cel.get(c, (1e9, 1e9))[0]): want = yaw[c]
+            if kk and not fw and not (t >= cel.get(c, (1e9, 1e9))[0]): want = yaw[c]
             d = (want - yaw[c] + math.pi) % (2 * math.pi) - math.pi; yaw[c] += d * min(1.0, 0.25 if sp > 0.35 else 0.12)
             amp = min(sp / 2.2, 1.0)
             phase[c] += (sp / (1.9 * ac.k / 0.684)) * 2 * math.pi / fps if sp > 0.2 else 0.0   # ciclo ~1,9 m
@@ -361,9 +371,12 @@ def main():
         else:
             ac = actors[s["actor"]]; fk = int(round(s["t_kick"] * fps)) + 1
             # congela a bola no pé até o quadro do chute: segue o pé (contato real no osso)
-            sc.frame_set(fk); toe = ac.tail(f"foot.{ac.leg}"); start = np.array([toe.x, toe.y, max(r, toe.z + 0.02)])
-            for fr in range(max(last_end, fk - 5), fk):
-                tgt = carry_pos(s["actor"], fr) if fr < fk - 0 else start; w = sm((fr - (fk - 5)) / 5.0)
+            sc.frame_set(fk); toe = ac.tail(f"foot.{ac.leg}")
+            aim = carry_pos(s["to_actor"], min(int(round(s["t_arrive"] * fps)) + 1, N)) if s["type"] == "pass" else np.array(s["target"], float)
+            dh = np.array([aim[0] - toe.x, aim[1] - toe.y]); dh = dh / max(np.linalg.norm(dh), 1e-6)
+            start = np.array([toe.x + dh[0] * (r + 0.01), toe.y + dh[1] * (r + 0.01), r])      # bola À FRENTE do bico do pé, na direção do chute
+            for fr in range(max(last_end, fk - 8), fk):
+                tgt = carry_pos(s["actor"], fr) if fr < fk - 0 else start; w = sm((fr - (fk - 8)) / 8.0)
                 prevp = P[fr - 1] if fr > 1 else start; p = tgt * (1 - w) + start * w
                 P[fr] = p; Q[fr] = curq.copy()
             dist_prev = float(np.linalg.norm(P[fk - 1] - start)) if fk > 1 else 0.0
@@ -381,7 +394,7 @@ def main():
                 if fr <= N: P[fr] = pp; Q[fr] = qq
             fe = min(fk + nsteps_frames, N); prev = P[fe].copy(); curq = Q[fe].copy(); last_end = fe + 1
             checks["kicks"].append({"actor": s["actor"], "type": s["type"], "t": s["t_kick"], "frame": fk, "foot_bone": f"foot.{ac.leg}", "dominant_leg": ac.leg,
-                                    "foot_ball_distance_m": round(float((Vector(P[fk]) - ac.tail(f'foot.{ac.leg}')).length), 3),
+                                    "foot_ball_distance_m": round(ac.surface_gap(f"foot.{ac.leg}", P[fk], r), 3),
                                     "ball_prev_frame_distance_m": round(dist_prev, 3)})
             events.append({"t": s["t_kick"], "type": "kick" if s["type"] == "pass" else "shot", "actor": s["actor"]})
             if s["type"] == "shot":  # a bola continua na rede após a chegada
@@ -401,20 +414,30 @@ def main():
     cam_d.sensor_fit = "AUTO"; cam_d.clip_end = 400
     smooth_t = {}; shots = plan["shots"]
     def shot_params(sh, f):
-        t = frame_t(f); b = Vector(P[f]); ro = Vector((*state["rody"][f - 1]["pos"], 0.9)); bo = Vector((*state["bolinha"][f - 1]["pos"], 0.8))
-        k = sh["kind"]
+        t = frame_t(f); b = Vector(P[f]); order = list(actors); H = lambda c: plan["characters"][c].get("height_m", 1.2)
+        ap = lambda c, z=0.8: Vector((*state[c][f - 1]["pos"], H(c) * z)); ro = ap(order[0]); bo = ap(order[-1]); k = sh["kind"]
+        tg = [c for c in str(sh.get("target", "")).split(",") if c in actors]
+        if k == "close" and tg:       # close para expressão/fala: câmera à frente do rosto
+            c = tg[0]; yw = state[c][f - 1]["yaw"]; fw = Vector((math.sin(yw), -math.cos(yw), 0)); sd = Vector((-fw.y, fw.x, 0)); h = H(c) * 0.86
+            return Vector((*state[c][f - 1]["pos"], 0)) + fw * (1.35 + 0.5 * H(c)) + sd * 0.35 + Vector((0, 0, h)), Vector((*state[c][f - 1]["pos"], h * 0.98)), 50
+        if k == "two_shot":           # plano médio de diálogo entre dois
+            a_, b_ = (tg + order)[:2]; pa, pb = ap(a_, 0.7), ap(b_, 0.7); ctr = (pa + pb) / 2; d = (pb - pa); n = Vector((-d.y, d.x, 0)); n = n.normalized() if n.length > 1e-3 else Vector((0, -1, 0))
+            if n.y > 0: n = -n
+            return ctr + n * (max(2.6, d.length * 1.15 + 1.6)) + Vector((0, 0, 0.35)), ctr + Vector((0, 0, 0.1)), 40
+        if k == "follow_ball":        # acompanha a bola de perto, pouco abaixo da altura do peito
+            fwd = (ro - bo); return Vector((b.x - 2.2, b.y - 3.0, 0.9)), Vector((b.x + 0.9, b.y + 0.3, 0.55)), 32
         if k == "side_wide": tgt = (ro + bo + b) / 3; return Vector((tgt.x + 0.5, -11.5, 2.3)), Vector((tgt.x, 0.3, 0.9)), 16
         if k == "low_medium": return Vector((b.x - 2.6, b.y - 3.6, 0.75)), Vector((b.x + 0.8, b.y + 0.2, 0.8)), 20
         if k == "behind_shooter": return Vector((ro.x - 3.4, ro.y - 1.2, 1.35)), Vector((g["goal_x"] - 0.5, 0.4, 0.75)), 19
         if k == "goal_net": return Vector((g["goal_x"] + g["goal_depth"] + 2.1, 2.4, 1.05)), Vector((g["goal_x"] - 1.0, -0.2, 0.9)), 20
-        ctr = (ro * 0.55 + bo * 0.45); return Vector((ctr.x + 0.4, -6.4, 1.15)), Vector((ctr.x, ctr.y, 1.0)), 20
+        ctr = (ro * 0.55 + bo * 0.45); return Vector((ctr.x + 0.4, ctr.y - 3.4, 1.15)), Vector((ctr.x, ctr.y, 1.0)), 32
     prevp = None
     for f in range(1, N + 1):
         t = frame_t(f); sh = next((s for s in shots if s["t0"] <= t < s["t1"]), shots[-1])
         cp, lk, lens = shot_params(sh, f)
         key = id(sh)
         if key not in smooth_t: smooth_t[key] = (cp.copy(), lk.copy())
-        pc, pl = smooth_t[key]; al = 0.2 if sh["kind"] in ("side_wide", "low_medium", "behind_shooter") else 0.35
+        pc, pl = smooth_t[key]; al = 0.2 if sh["kind"] in ("side_wide", "low_medium", "behind_shooter", "follow_ball") else 0.35
         pc = pc + (cp - pc) * al; pl = pl + (lk - pl) * 0.3; smooth_t[key] = (pc, pl)
         sway = Vector((0.04 * math.sin(t * 0.8), 0.04 * math.cos(t * 0.6), 0.02 * math.sin(t * 1.1)))
         cam.location = pc + sway; cam.rotation_euler = (pl - (pc + sway)).to_track_quat("-Z", "Y").to_euler(); cam_d.lens = lens

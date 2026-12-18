@@ -1,0 +1,28 @@
+name: Teste REAL de produção (backend -> Blender -> MP4)
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["engine/scene_render.py", "engine/pilot_build.py", "backend/**", ".github/workflows/production-real.yml"]
+permissions:
+  contents: read
+jobs:
+  real:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1
+          python3 -m venv .venv && .venv/bin/pip install --quiet piper-tts numpy
+      - uses: actions/cache@v4
+        with: {path: ~/.cache/fut-rody/blender, key: blender-4.2.9-linux-x64}
+      - name: Executar produção real pelo backend
+        run: |
+          export BLENDER_BIN="$(tools/setup_blender.sh)"; engine/fetch_voices.sh "$RUNNER_TEMP/voices" >/dev/null
+          export FUTRODY_PIPER_MODELS="$RUNNER_TEMP/voices" FUTRODY_PYTHON="$PWD/.venv/bin/python" TEST_SCENE_S=12 TEST_OUT="$PWD/real_episode.mp4" FUTRODY_RENDER_SCALE=33 FUTRODY_SAMPLES=16
+          .venv/bin/python -I backend/tests/test_production_real.py 2>&1 | tee real.log
+          cp backend/tests/../data/media/*.report.json . 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: production-real, path: "real_episode.mp4\nreal.log", retention-days: 30}

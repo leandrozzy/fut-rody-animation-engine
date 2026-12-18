@@ -1,6 +1,6 @@
 """Interfaces de integração (IA de roteiro e voz). Credenciais ficam SOMENTE no servidor (tabela settings / variáveis de ambiente).
 Sem credencial: levanta ProviderNotConfigured — nunca devolve roteiro/voz fingindo ser IA."""
-import base64, json, os, subprocess, urllib.request
+import base64, json, os, subprocess, sys, urllib.request
 class ProviderNotConfigured(Exception): pass
 
 def _post(url, headers, body, timeout=120):
@@ -49,6 +49,6 @@ class Voice:
         if prov == "piper":
             models = self.cfg.get("piper_models") or os.environ.get("FUTRODY_PIPER_MODELS")
             if not models: raise ProviderNotConfigured("piper: defina piper_models")
-            subprocess.run([self.cfg.get("python", "python3"), os.path.join(os.path.dirname(__file__), "..", "engine", "tts.py"), "--voice", vid, "--text", text, "--out", out_path, "--models", models], check=True)
+            subprocess.run([self.cfg.get("python") or os.environ.get("FUTRODY_PYTHON") or sys.executable, os.path.join(os.path.dirname(__file__), "..", "engine", "tts.py"), "--voice", vid, "--text", text, "--out", out_path, "--models", models], check=True)
             return out_path
         raise ProviderNotConfigured(f"voz: provedor {prov} sem adaptador")

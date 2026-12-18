@@ -1,0 +1,65 @@
+name: Piloto 30 s (render distribuído)
+on:
+  workflow_dispatch:
+    inputs:
+      scale: {description: "% de 1080x1920 (67 = 720x1280)", default: "67"}
+      samples: {description: "Amostras Cycles", default: "32"}
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/pilot30.yml", "episodes/ep002_piloto/job.json"]
+permissions:
+  contents: read
+env:
+  FUTRODY_RENDER_SCALE: ${{ inputs.scale || '67' }}
+  FUTRODY_SAMPLES: ${{ inputs.samples || '32' }}
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1
+          python3 -m venv .venv && .venv/bin/pip install --quiet piper-tts numpy
+      - uses: actions/cache@v4
+        with: {path: ~/.cache/fut-rody/blender, key: blender-4.2.9-linux-x64}
+      - run: |
+          export BLENDER_BIN="$(tools/setup_blender.sh)"; engine/fetch_voices.sh "$RUNNER_TEMP/voices" >/dev/null
+          sed "s#VOICES_DIR#$RUNNER_TEMP/voices#" episodes/ep002_piloto/job.json > job.json
+          FUTRODY_PYTHON="$PWD/.venv/bin/python" .venv/bin/python -I engine/scene_render.py --job job.json --phase prepare --work work
+      - uses: actions/upload-artifact@v4
+        with: {name: work, path: work/, retention-days: 7}
+  render:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: work, path: work}
+      - uses: actions/cache@v4
+        with: {path: ~/.cache/fut-rody/blender, key: blender-4.2.9-linux-x64}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1
+          export BLENDER_BIN="$(tools/setup_blender.sh)"; A=$(( ${{ matrix.shard }} * 30 + 1 ))
+          python3 -I engine/scene_render.py --phase render --work work --frames "$A-$((A+29))"
+      - uses: actions/upload-artifact@v4
+        with: {name: "frames-${{ matrix.shard }}", path: work/frames/, retention-days: 7}
+  compose:
+    needs: render
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: work, path: work}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "frames-*", path: work/frames, merge-multiple: true}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          python3 -I engine/scene_render.py --phase compose --work work --out ep002_piloto.mp4
+      - uses: actions/upload-artifact@v4
+        with: {name: ep002-piloto, path: "ep002_piloto.mp4\nep002_piloto.mp4.report.json", retention-days: 30}

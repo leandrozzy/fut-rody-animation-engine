@@ -167,7 +167,10 @@ class Executors:
                 try: progress(float(pf.read_text()))
                 except Exception: pass
         threading.Thread(target=poll, daemon=True).start()
-        try: run_proc(cmd, cancel)
+        try: run_proc(cmd, cancel, env={**os.environ, "FUTRODY_PYTHON": os.environ.get("FUTRODY_PYTHON", sys.executable)})
+        except RuntimeError as e:
+            if "PROVIDER_NOT_CONFIGURED" in str(e): raise ProviderNotConfigured(str(e).split("PROVIDER_NOT_CONFIGURED:")[-1].strip()[:300])
+            raise
         finally: stop.set()
     @staticmethod
     def test(ctx, out, progress, cancel):
@@ -201,7 +204,8 @@ def run_job(job):
         if hit and Path(hit["artifact"]).exists():
             db.x("UPDATE scenes SET status='done',progress=1,artifact=?,error='cache' WHERE id=?", (hit["artifact"], sc["id"])); continue
         out = DATA / "media" / f"scene_{sc['hash'][:16]}.mp4"; db.x("UPDATE scenes SET status='rendering',progress=0.01 WHERE id=?", (sc["id"],))
-        ctx = {"spec": json.loads(sc["spec"]), "idx": sc["idx"], "characters": cfg, "extras": plot.get("extras", []), "scenario": json.loads(ep["scenario"] or "null"), "quality": ep["quality"],
+        off = sum(x.get("duration_s", 0) for x in plot["scenes"][:sc["idx"]])
+        ctx = {"t_offset": off, "episode_duration": ep["duration_s"], "spec": json.loads(sc["spec"]), "idx": sc["idx"], "characters": cfg, "extras": plot.get("extras", []), "scenario": json.loads(ep["scenario"] or "null"), "quality": ep["quality"],
                "voice_providers": db.setting("providers", {}).get("voice", {}), "models_version": {c: model_version(c) for c in cfg}}
         try: ex(ctx, out, lambda f, i=sc["id"]: db.x("UPDATE scenes SET progress=? WHERE id=?", (max(0.01, min(f, 0.99)), i)), cancel)
         except Cancelled:
