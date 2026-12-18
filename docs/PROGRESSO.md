@@ -39,3 +39,6 @@ Cinco modelos restantes (Luna, Robot, Max, Professor Leo, Tico): **não recebido
 **Limitações reais:** lábios não articulam (malha Meshy sem boca separada: só pulsos de cabeça/corpo); movimentos FK procedurais simples; cenário low-poly estilizado; alturas e pernas de Bolinha são provisórias; vozes sintéticas derivadas de vozes masculinas adultas (pitch). Nenhum modelo aprovado pelo proprietário.
 
 **Não feito ainda:** backend (fila persistente/cancelar/recuperar/cache), APK Android, player no app, link de instalação, geração de roteiro por IA (requer credencial), memória narrativa.
+
+## 2026-12-18 — REVOGAÇÃO
+O piloto de 15 s e seu 'QA aprovado' acima **foram reprovados pelo proprietário**; o texto anterior descreve apenas o que foi executado tecnicamente, não qualidade. Aprovação artística: nenhuma. Ver `docs/AUDITORIA_001.md`, `docs/CUSTOS_E_BLOQUEIOS.md`. Backend/APK continuam **não feitos**.

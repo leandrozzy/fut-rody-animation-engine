@@ -52,3 +52,11 @@ Rody, Bolinha, Luna, Robot, Max, Professor Leo e Tico (goleiro). Usar exatamente
 - Saídas pesadas (renders, vídeos) vão como artefatos de CI ou fora do git; não versionar binários grandes sem necessidade.
 - Dados pessoais do responsável não entram em arquivos, commits, nomes de artefatos ou serviços externos.
 - Código de teste/CI com `permissions` mínimas; sem segredos no repositório.
+
+## Auditoria 001 (2026-12-18) — padrão de qualidade e aprovação
+- O piloto `ep001_piloto.mp4` foi **REPROVADO** pelo proprietário; modelos **não aprovados**. Ver `docs/AUDITORIA_001.md`. Nunca apresentar como qualidade final.
+- **Aprovação artística é exclusiva do proprietário.** QA automático cobre técnico/animação/audiovisual mensurável; o artístico fica `pendente_revisao_humana`. Proibido afrouxar limites só para passar.
+- Padrão final de vídeo: **1080x1920, 30 fps, MP4 H.264, AAC, 9:16**. Resolução isolada não é qualidade.
+- Proibido: decimação indiscriminada (manter LODs: Android / produção / render final), esconder defeitos com câmera distante, cenário só de primitivas, vozes com pitch como finais, lip-sync por pulso de cabeça/corpo, animação final só por senos/FK.
+- Lateralidade: validar por contato real pé–bola, perna de apoio, quadril e reação; pendente nunca é registrada como definitiva.
+- Custos/contratações: ver `docs/CUSTOS_E_BLOQUEIOS.md`; nada contratado sem autorização.
