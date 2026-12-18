@@ -1,0 +1,109 @@
+[
+ {
+  "id": "campo_bairro",
+  "name": "Campo de bairro ensolarado",
+  "keywords": [
+   "bairro",
+   "rua",
+   "jogo",
+   "amigos",
+   "bola",
+   "campo"
+  ],
+  "default": true,
+  "status": "catalogo_sem_modelo_3d"
+ },
+ {
+  "id": "estadio_noite",
+  "name": "Estádio à noite",
+  "keywords": [
+   "estádio",
+   "final",
+   "torcida",
+   "noite",
+   "campeonato"
+  ],
+  "status": "catalogo_sem_modelo_3d"
+ },
+ {
+  "id": "quadra_futsal",
+  "name": "Quadra de futsal",
+  "keywords": [
+   "futsal",
+   "quadra",
+   "ginásio",
+   "chuva"
+  ],
+  "status": "catalogo_sem_modelo_3d"
+ },
+ {
+  "id": "centro_treino",
+  "name": "Centro de treinamento",
+  "keywords": [
+   "treino",
+   "treinamento",
+   "professor",
+   "aprender",
+   "técnica"
+  ],
+  "status": "catalogo_sem_modelo_3d"
+ },
+ {
+  "id": "escola_patio",
+  "name": "Pátio da escola",
+  "keywords": [
+   "escola",
+   "recreio",
+   "aula",
+   "professor"
+  ],
+  "status": "catalogo_sem_modelo_3d"
+ },
+ {
+  "id": "parque",
+  "name": "Parque",
+  "keywords": [
+   "parque",
+   "piquenique",
+   "árvores",
+   "passeio"
+  ],
+  "status": "catalogo_sem_modelo_3d"
+ },
+ {
+  "id": "praia",
+  "name": "Praia",
+  "keywords": [
+   "praia",
+   "areia",
+   "mar",
+   "férias",
+   "vôlei"
+  ],
+  "status": "catalogo_sem_modelo_3d"
+ },
+ {
+  "id": "vestiario",
+  "name": "Vestiário",
+  "keywords": [
+   "vestiário",
+   "time",
+   "conversa",
+   "antes"
+  ],
+  "status": "catalogo_sem_modelo_3d"
+ },
+ {
+  "id": "fantasia",
+  "name": "Mundo de fantasia",
+  "keywords": [
+   "magia",
+   "fantasia",
+   "dragão",
+   "aventura",
+   "luna",
+   "robot"
+  ],
+  "status": "catalogo_sem_modelo_3d"
+ }
+]
