@@ -15,20 +15,6 @@
       "height": 1086,
       "original_filename": "Bolinha Retrato.jpg"
     },
-    "luna_negra/body.jpg": {
-      "sha256": "35aa10e0809f1ab582e4610f4b2c5f7e0d86be407f257b14241de9eb38918b83",
-      "bytes": 83441,
-      "width": 630,
-      "height": 1086,
-      "original_filename": "Luna Corpo.jpg"
-    },
-    "luna_negra/portrait.jpg": {
-      "sha256": "63da94b002a5aa257a1071fc9842fe3428bd9ad4a8695c40397ce867f7c9b2bd",
-      "bytes": 146855,
-      "width": 841,
-      "height": 1086,
-      "original_filename": "Luna Retrato.jpg"
-    },
     "max/body.png": {
       "sha256": "256e7a7eefea29fc1ad90f8ee8818827c2c88b05c5483d27561b40ee7747bf27",
       "bytes": 138131,
@@ -98,6 +84,62 @@
       "width": 827,
       "height": 1024,
       "original_filename": "Tico Retrato.jpg"
+    },
+    "luna/body.jpg": {
+      "sha256": "35aa10e0809f1ab582e4610f4b2c5f7e0d86be407f257b14241de9eb38918b83",
+      "bytes": 83441,
+      "width": 630,
+      "height": 1086,
+      "original_filename": "Luna Corpo.jpg"
+    },
+    "luna/portrait.jpg": {
+      "sha256": "63da94b002a5aa257a1071fc9842fe3428bd9ad4a8695c40397ce867f7c9b2bd",
+      "bytes": 146855,
+      "width": 841,
+      "height": 1086,
+      "original_filename": "Luna Retrato.jpg"
+    },
+    "bolinha/sheet.png": {
+      "sha256": "730e86cd355cc44f24e21cbc54e2e6bac26e5c68b4d644aadcc1c0d9f4537c8a",
+      "bytes": 1946803,
+      "width": 1448,
+      "height": 1086,
+      "original_filename": "Bolinha.png"
+    },
+    "luna/sheet.png": {
+      "sha256": "3c79bd430f1726ab274063c9dab319aef5448bf14101bf6fef442c09fb4b3984",
+      "bytes": 2007777,
+      "width": 1448,
+      "height": 1086,
+      "original_filename": "Luna.png"
+    },
+    "max/sheet.png": {
+      "sha256": "1b7cbc1b4715bc9e4dc977527592600b768093c4adeda58e74d5e1bfd74af603",
+      "bytes": 1922792,
+      "width": 1672,
+      "height": 941,
+      "original_filename": "Max.png"
+    },
+    "professor_leo/sheet.png": {
+      "sha256": "6a3cdd2b3c566a106be075d908df25685d31a5cb498987f9527a9c60bc223da6",
+      "bytes": 2132755,
+      "width": 1448,
+      "height": 1086,
+      "original_filename": "Professor Leo.png"
+    },
+    "robo/sheet.png": {
+      "sha256": "8347e29dfd381e78f9ec2940794ba8233a8ba08e44d8d37d33ed731b85cf9188",
+      "bytes": 1907116,
+      "width": 1448,
+      "height": 1086,
+      "original_filename": "Robot.png"
+    },
+    "tico/sheet.png": {
+      "sha256": "f2a85299bcfc9c0c616b34d0e6dc1ce03bccf011c1a0b796d72e27a9a34b5533",
+      "bytes": 2048857,
+      "width": 1448,
+      "height": 1086,
+      "original_filename": "Tico.png"
     }
   }
 }

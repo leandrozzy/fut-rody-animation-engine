@@ -9,22 +9,23 @@ Regras permanentes. Valem para toda sessão, sem exceção, salvo mudança expl�
 
 ## Etapas e aprovação
 - Trabalhar **por etapas**. Ao concluir uma etapa, **parar e aguardar aprovação** do responsável. Não iniciar a seguinte por conta própria.
-- **Etapa 1 (concluída, aguardando aprovação):** referências imutáveis, cadastro, estrutura, Blender headless, workflow de teste.
+- **Etapa 1 (concluída com os ajustes de 2026-12-18, aguardando aprovação):** referências imutáveis, cadastro, estrutura, Blender headless, workflow de teste.
 - **Proibido, até ordem expressa:** aplicativo, interface, APK, site.
 - Não criar Pull Request sem pedido explícito. Desenvolver na branch designada para a sessão.
 
 ## Personagens (elenco canônico)
-Rody, Bolinha, Luna Negra, Robô, Max e Professor Leo. Cadastro em `characters/characters.json`.
-- **Rody é obrigatoriamente CANHOTO.** Mão dominante esquerda em rig, animação, cena e QA.
+Rody, Bolinha, Luna, Robô, Max, Professor Leo e Tico (goleiro). Cadastro em `characters/characters.json`.
+- **Rody é obrigatoriamente CANHOTO: perna dominante ESQUERDA** (e mão esquerda) em rig, animação, cena e QA.
+- **Todo personagem precisa ter perna dominante definida.** Só o Rody está definido; os demais ficam `pending_user_definition` e **não podem ser rigados/animados** até o responsável decidir. Nunca presumir. Use `engine/guards.py::require_dominant_leg`.
 - **Proibido espelhar** (escala negativa, flip de rig/animação/render) qualquer personagem: tornaria Rody destro e inverteria logotipos. Use `engine/guards.py`.
 - **Nenhuma aparência, uniforme ou proporção pode ser alterada sem autorização explícita** do responsável, registrada antes em `governance/AUTHORIZATIONS.md`. Isso inclui cores, penteado, logotipo, acessórios, escala e proporções entre personagens.
 - Não inventar detalhes de personagem não visíveis nas referências. Se faltar informação, registrar como pendente e perguntar.
-- "Tico" tem referências no repositório mas **não** é do elenco canônico até decisão do responsável.
+- A régua que aparece em referências do Max (original e prancha) **não é medida confiável**; altura/proporções só por decisão do responsável.
 
 ## Referências originais imutáveis
 - `references/originals/**` e `references/MANIFEST.json` **nunca** são editados, sobrescritos, recomprimidos, renomeados ou apagados. Estão com permissão de somente leitura e protegidos por SHA-256.
 - Antes de qualquer trabalho de produção, e em CI, rodar `python3 -I tools/refs.py verify`. Divergência = parar e avisar.
-- Trabalho derivado (recortes, model sheets, texturas) vai para pastas próprias, nunca sobre os originais. Novas referências entram como **novos arquivos** e novo registro, com aprovação.
+- Trabalho derivado (recortes, model sheets, texturas) vai para pastas próprias, nunca sobre os originais. Novas referências entram como **novos arquivos** (`tools/refs.py add`, que só acrescenta ao manifesto) e novo registro, com aprovação. Cópias limpas/editadas ficam em `derived/`.
 
 ## Honestidade e resultados
 - **Não inventar resultados.** Só afirmar que algo funciona se foi executado e verificado; mostrar falhas como falhas, com a saída real.
@@ -37,7 +38,7 @@ Rody, Bolinha, Luna Negra, Robô, Max e Professor Leo. Cadastro em `characters/c
 - Respeitar licenças; não usar material protegido de terceiros nem clonar voz de pessoas reais.
 
 ## Estrutura
-`references/` originais + manifesto · `characters/` cadastro · `models/` 3D · `animation/` movimentos · `voices/` · `sets/` cenários · `scripts/` roteiros · `engine/` código Blender/Python · `render/` perfis · `qa/` controle de qualidade · `episodes/` histórico · `governance/` autorizações · `tools/` utilitários · `docs/`.
+`references/` originais + manifesto · `derived/` cópias derivadas das referências · `characters/` cadastro · `models/` 3D · `animation/` movimentos · `voices/` · `sets/` cenários · `scripts/` roteiros · `engine/` código Blender/Python · `render/` perfis · `qa/` controle de qualidade · `episodes/` histórico · `governance/` autorizações · `tools/` utilitários · `docs/`.
 
 ## Qualidade e segurança
 - Todo render passa por QA automatizado (`qa/`) e o resultado fica registrado; falhou, não publica como "pronto".

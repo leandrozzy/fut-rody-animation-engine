@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from guards import assert_no_mirror  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-CAST = ["rody", "bolinha", "luna_negra", "robo", "max", "professor_leo"]
+CAST = ["rody", "bolinha", "luna", "robo", "max", "professor_leo", "tico"]
 
 
 def parse():

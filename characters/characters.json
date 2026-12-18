@@ -4,9 +4,18 @@
   "notes": [
     "Cadastro canônico do elenco. A fonte de verdade visual são SEMPRE as imagens em references/originals/; as descrições abaixo são observações escritas a partir delas e não as substituem.",
     "Nenhum campo de aparência, uniforme ou proporção pode ser alterado sem autorização explícita do responsável (ver CLAUDE.md e governance/AUTHORIZATIONS.md).",
-    "Proporções (altura em cabeças, razão cabeça/corpo, etc.) ainda NÃO foram medidas nem aprovadas: ficam como 'pending_model_sheet' até a etapa de model sheet ser aprovada."
+    "Proporções (altura em cabeças, razão cabeça/corpo, etc.) ainda NÃO foram medidas nem aprovadas: ficam como 'pending_model_sheet' até a etapa de model sheet ser aprovada.",
+    "TODOS os personagens precisam ter perna dominante definida (regra do responsável, 2026-12-18). Apenas o Rody está definido; os demais ficam 'pending_user_definition' e NÃO podem ser animados até o responsável decidir. Nada foi presumido."
   ],
-  "canonical_cast": ["rody", "bolinha", "luna_negra", "robo", "max", "professor_leo"],
+  "canonical_cast": [
+    "rody",
+    "bolinha",
+    "luna",
+    "robo",
+    "max",
+    "professor_leo",
+    "tico"
+  ],
   "characters": {
     "rody": {
       "display_name": "Rody",
@@ -15,7 +24,10 @@
       "locked_traits": {
         "handedness": "left",
         "handedness_source": "Regra do responsável pelo projeto (não é visível nas referências, que mostram pose estática frontal).",
-        "handedness_rule": "Rody é obrigatoriamente CANHOTO. Em toda animação, rig e cena: mão dominante = esquerda. É proibido espelhar (escala negativa em X) o personagem, o rig ou animações para obter poses."
+        "handedness_rule": "Rody é obrigatoriamente CANHOTO. Em toda animação, rig e cena: mão dominante = esquerda. É proibido espelhar (escala negativa em X) o personagem, o rig ou animações para obter poses.",
+        "dominant_leg": "left",
+        "dominant_leg_source": "Regra do responsável (2026-12-18): a perna dominante do Rody é a esquerda, ou seja, ele é canhoto.",
+        "dominant_leg_rule": "Perna esquerda = perna de chute/dominante em toda animação. Proibido espelhar para obter a pose."
       },
       "appearance_observed": {
         "skin": "pele morena/bronzeada, bochechas coradas",
@@ -25,9 +37,20 @@
         "accessories": "nenhum observado"
       },
       "proportions": "pending_model_sheet",
-      "references": ["references/originals/rody/body.jpg", "references/originals/rody/portrait.jpg"],
-      "voice": {"status": "pending", "notes": "Voz não definida. Nenhuma voz será escolhida sem aprovação."},
-      "model_3d": {"status": "not_started", "path": "models/rody/"}
+      "references": [
+        "references/originals/rody/body.jpg",
+        "references/originals/rody/portrait.jpg"
+      ],
+      "voice": {
+        "status": "pending",
+        "notes": "Voz não definida. Nenhuma voz será escolhida sem aprovação."
+      },
+      "model_3d": {
+        "status": "not_started",
+        "path": "models/rody/"
+      },
+      "reference_gap": "Falta a prancha (sheet) do Rody: o responsável mencionou 7 imagens novas, mas só 6 chegaram (sem Rody).",
+      "dominant_leg": "left"
     },
     "bolinha": {
       "display_name": "Bolinha",
@@ -42,27 +65,20 @@
         "accessories": "luvas brancas com punho; braços e pernas pretos finos"
       },
       "proportions": "pending_model_sheet",
-      "references": ["references/originals/bolinha/body.jpg", "references/originals/bolinha/portrait.jpg"],
-      "voice": {"status": "pending", "notes": "Voz não definida."},
-      "model_3d": {"status": "not_started", "path": "models/bolinha/"}
-    },
-    "luna_negra": {
-      "display_name": "Luna Negra",
-      "role": "Personagem do elenco (garota jogadora de futebol)",
-      "kind": "human_child",
-      "locked_traits": {},
-      "appearance_observed": {
-        "skin": "pele morena escura",
-        "hair": "cabelo cacheado castanho-escuro preso em rabo de cavalo alto com elástico vermelho, cachos soltos nas laterais",
-        "eyes": "olhos grandes castanhos com cílios marcados, sorriso suave",
-        "uniform": "camisa vermelha de manga curta com gola e punhos pretos e logotipo branco; calção preto com logotipo branco; meiões pretos longos com listras brancas; chuteiras pretas com detalhes vermelhos",
-        "accessories": "elástico de cabelo vermelho"
+      "references": [
+        "references/originals/bolinha/body.jpg",
+        "references/originals/bolinha/portrait.jpg",
+        "references/originals/bolinha/sheet.png"
+      ],
+      "voice": {
+        "status": "pending",
+        "notes": "Voz não definida."
       },
-      "proportions": "pending_model_sheet",
-      "references": ["references/originals/luna_negra/body.jpg", "references/originals/luna_negra/portrait.jpg"],
-      "naming_note": "Os arquivos originais se chamavam 'Luna Corpo/Retrato'. O nome 'Luna Negra' vem da lista informada pelo responsável. Confirmar se 'Negra' é parte do nome oficial.",
-      "voice": {"status": "pending", "notes": "Voz não definida."},
-      "model_3d": {"status": "not_started", "path": "models/luna_negra/"}
+      "model_3d": {
+        "status": "not_started",
+        "path": "models/bolinha/"
+      },
+      "dominant_leg": "pending_user_definition"
     },
     "robo": {
       "display_name": "Robô",
@@ -77,10 +93,21 @@
         "accessories": "nenhum observado (no retrato segura uma bola de futebol e faz sinal de positivo)"
       },
       "proportions": "pending_model_sheet",
-      "references": ["references/originals/robo/body.jpg", "references/originals/robo/portrait.jpg"],
+      "references": [
+        "references/originals/robo/body.jpg",
+        "references/originals/robo/portrait.jpg",
+        "references/originals/robo/sheet.png"
+      ],
       "naming_note": "Arquivos originais se chamavam 'Robot Corpo/Retrato'.",
-      "voice": {"status": "pending", "notes": "Voz não definida (pode ser sintética; decisão do responsável)."},
-      "model_3d": {"status": "not_started", "path": "models/robo/"}
+      "voice": {
+        "status": "pending",
+        "notes": "Voz não definida (pode ser sintética; decisão do responsável)."
+      },
+      "model_3d": {
+        "status": "not_started",
+        "path": "models/robo/"
+      },
+      "dominant_leg": "pending_user_definition"
     },
     "max": {
       "display_name": "Max",
@@ -95,10 +122,21 @@
         "accessories": "nenhum observado"
       },
       "proportions": "pending_model_sheet",
-      "references": ["references/originals/max/body.png", "references/originals/max/portrait.png"],
-      "reference_quality_warning": "A referência de corpo (255x715 px) tem baixa resolução e contém um fragmento de régua ('4 cm') na borda esquerda, que NÃO faz parte do personagem. Recomenda-se fornecer uma versão de maior resolução (como arquivo novo; o original permanece imutável).",
-      "voice": {"status": "pending", "notes": "Voz não definida."},
-      "model_3d": {"status": "not_started", "path": "models/max/"}
+      "references": [
+        "references/originals/max/body.png",
+        "references/originals/max/portrait.png",
+        "references/originals/max/sheet.png"
+      ],
+      "reference_quality_warning": "A referência 'body' original (255x715) tem baixa resolução e um fragmento de régua ('4 cm') na borda, que NÃO faz parte do personagem; uma cópia derivada sem o fragmento está em derived/references/max/body_sem_regua.png (o original permanece intacto). A nova prancha max/sheet.png (frente/perfil/costas/retrato) traz uma régua de altura cujos rótulos são INCONSISTENTES com a figura (o marcador '124 cm' fica na altura do queixo, enquanto o topo da cabeça passaria de 150 cm): NÃO usar a régua como medida. Altura real do Max = decisão do responsável.",
+      "voice": {
+        "status": "pending",
+        "notes": "Voz não definida."
+      },
+      "model_3d": {
+        "status": "not_started",
+        "path": "models/max/"
+      },
+      "dominant_leg": "pending_user_definition"
     },
     "professor_leo": {
       "display_name": "Professor Leo",
@@ -113,18 +151,79 @@
         "accessories": "apito prateado em cordão preto; relógio digital preto no pulso (no retrato aparece no punho esquerdo); brinco de brilhante na orelha"
       },
       "proportions": "pending_model_sheet",
-      "references": ["references/originals/professor_leo/body.jpg", "references/originals/professor_leo/portrait.jpg"],
-      "voice": {"status": "pending", "notes": "Voz não definida."},
-      "model_3d": {"status": "not_started", "path": "models/professor_leo/"}
-    }
-  },
-  "unregistered_references": {
+      "references": [
+        "references/originals/professor_leo/body.jpg",
+        "references/originals/professor_leo/portrait.jpg",
+        "references/originals/professor_leo/sheet.png"
+      ],
+      "voice": {
+        "status": "pending",
+        "notes": "Voz não definida."
+      },
+      "model_3d": {
+        "status": "not_started",
+        "path": "models/professor_leo/"
+      },
+      "dominant_leg": "pending_user_definition"
+    },
+    "luna": {
+      "display_name": "Luna",
+      "role": "Personagem do elenco (garota jogadora de futebol)",
+      "kind": "human_child",
+      "locked_traits": {},
+      "appearance_observed": {
+        "skin": "pele morena escura",
+        "hair": "cabelo cacheado castanho-escuro preso em rabo de cavalo alto com elástico vermelho, cachos soltos nas laterais",
+        "eyes": "olhos grandes castanhos com cílios marcados, sorriso suave",
+        "uniform": "camisa vermelha de manga curta com gola e punhos pretos e logotipo branco; calção preto com logotipo branco; meiões pretos longos com listras brancas; chuteiras pretas com detalhes vermelhos",
+        "accessories": "elástico de cabelo vermelho"
+      },
+      "proportions": "pending_model_sheet",
+      "references": [
+        "references/originals/luna/body.jpg",
+        "references/originals/luna/portrait.jpg",
+        "references/originals/luna/sheet.png"
+      ],
+      "voice": {
+        "status": "pending",
+        "notes": "Voz não definida."
+      },
+      "model_3d": {
+        "status": "not_started",
+        "path": "models/luna/"
+      },
+      "dominant_leg": "pending_user_definition"
+    },
     "tico": {
-      "status": "awaiting_user_decision",
-      "note": "O repositório contém referências de um personagem 'Tico' (goleiro: camisa verde-limão com raios verde-escuros, luvas, cabelo castanho cacheado curto), que NÃO consta na lista de personagens informada. As imagens foram preservadas como originais imutáveis, mas Tico NÃO faz parte do elenco canônico até o responsável decidir.",
-      "references": ["references/originals/tico/body.jpg", "references/originals/tico/portrait.jpg"]
+      "display_name": "Tico",
+      "role": "Goleiro",
+      "kind": "human_child",
+      "locked_traits": {},
+      "appearance_observed": {
+        "skin": "pele morena/bronzeada, bochechas coradas",
+        "hair": "cabelo castanho-escuro cacheado, curto e volumoso",
+        "eyes": "olhos grandes castanhos, sobrancelhas grossas, sorriso com dentes",
+        "uniform": "camisa verde-limão de manga curta com gola e punhos pretos, logotipo branco e raios verde-escuros no peito; calção preto com logotipo branco; meiões pretos longos com listras brancas; chuteiras pretas com detalhes verde-limão",
+        "accessories": "luvas de goleiro verde-limão, pretas e creme com munhequeira preta"
+      },
+      "proportions": "pending_model_sheet",
+      "references": [
+        "references/originals/tico/body.jpg",
+        "references/originals/tico/portrait.jpg",
+        "references/originals/tico/sheet.png"
+      ],
+      "voice": {
+        "status": "pending",
+        "notes": "Voz não definida."
+      },
+      "model_3d": {
+        "status": "not_started",
+        "path": "models/tico/"
+      },
+      "dominant_leg": "pending_user_definition"
     }
   },
+  "unregistered_references": {},
   "shared_assets": {
     "team_logo": {
       "description": "Logotipo branco estilizado de ave, presente nas camisas, calções e agasalho. Deve ser reproduzido exatamente como nas referências e nunca espelhado.",

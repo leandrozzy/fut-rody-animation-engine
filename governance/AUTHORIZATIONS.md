@@ -5,10 +5,13 @@ explícita do responsável pelo projeto, registrada aqui ANTES da alteração.
 
 | Data | Personagem | O que foi autorizado | Referência da aprovação |
 |------|------------|----------------------|-------------------------|
-| —    | —          | Nenhuma alteração autorizada até o momento | — |
+| 2026-12-18 | Tico | Entra no elenco canônico (goleiro) | Mensagem do responsável na sessão |
+| 2026-12-18 | Luna | Nome oficial é só "Luna" (id `luna`; pasta de referências renomeada de `luna_negra`, hashes inalterados) | Mensagem do responsável |
+| 2026-12-18 | Max | Remover o fragmento de régua da referência de corpo, somente em cópia derivada (`derived/references/max/body_sem_regua.png`); o original permanece intacto | Mensagem do responsável |
+| 2026-12-18 | Todos | Novas imagens (`sheet.png` de Bolinha, Luna, Max, Professor Leo, Robô, Tico) adicionadas como referências imutáveis | Upload do responsável no git |
+| 2026-12-18 | Rody | Regra: perna dominante esquerda (canhoto). Todos os personagens precisam ter perna dominante | Mensagem do responsável |
 
-## Decisões pendentes do responsável (etapa 1)
-1. **Tico**: há referências de um goleiro "Tico" no repositório, fora da lista de personagens. Incluir no elenco ou não?
-2. **Luna Negra**: confirmar se "Negra" faz parte do nome oficial (arquivos originais eram "Luna").
-3. **Max**: enviar referência de corpo em maior resolução (a atual tem 255x715 e um fragmento de régua "4 cm").
-4. **Rody canhoto**: as referências são poses frontais estáticas e não mostram a lateralidade; a regra vem do responsável. Se houver imagem/pose que a ilustre, enviar como referência nova.
+## Decisões pendentes do responsável
+1. **Perna dominante** de Bolinha, Luna, Robô, Max, Professor Leo e Tico (esquerda ou direita). Sem isso, não são animados.
+2. **Rody**: faltou a prancha (`sheet`) — foram enviadas 6 imagens novas, não 7.
+3. **Altura/proporções** de cada personagem (a régua da prancha do Max é inconsistente e não serve como medida).
