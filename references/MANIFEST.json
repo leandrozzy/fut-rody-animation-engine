@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "files": {
+    "bolinha/body.jpg": {
+      "sha256": "ac1b2ee1b1c1f2b873d75ef8ed0ebc4e9137e387347e5c74561af60e03fa35a6",
+      "bytes": 81876,
+      "width": 601,
+      "height": 1086,
+      "original_filename": "Bolinha Corpo.jpg"
+    },
+    "bolinha/portrait.jpg": {
+      "sha256": "ff9e6dac85aeeaf216f39d2cb672abecf6267e9dd164e66a5d9362bdf4273f42",
+      "bytes": 138146,
+      "width": 843,
+      "height": 1086,
+      "original_filename": "Bolinha Retrato.jpg"
+    },
+    "luna_negra/body.jpg": {
+      "sha256": "35aa10e0809f1ab582e4610f4b2c5f7e0d86be407f257b14241de9eb38918b83",
+      "bytes": 83441,
+      "width": 630,
+      "height": 1086,
+      "original_filename": "Luna Corpo.jpg"
+    },
+    "luna_negra/portrait.jpg": {
+      "sha256": "63da94b002a5aa257a1071fc9842fe3428bd9ad4a8695c40397ce867f7c9b2bd",
+      "bytes": 146855,
+      "width": 841,
+      "height": 1086,
+      "original_filename": "Luna Retrato.jpg"
+    },
+    "max/body.png": {
+      "sha256": "256e7a7eefea29fc1ad90f8ee8818827c2c88b05c5483d27561b40ee7747bf27",
+      "bytes": 138131,
+      "width": 255,
+      "height": 715,
+      "original_filename": "Max Corpo.png"
+    },
+    "max/portrait.png": {
+      "sha256": "121dbfb69c2a0e92bc56d33331ea66a7dd5066fa9c24d569543383e946199a21",
+      "bytes": 351560,
+      "width": 522,
+      "height": 864,
+      "original_filename": "Max Retrato.png"
+    },
+    "professor_leo/body.jpg": {
+      "sha256": "323ee993791187d72bbaa11225328f64f7af56ba0f6c4b0a9182fb0a81a3de48",
+      "bytes": 84188,
+      "width": 549,
+      "height": 1086,
+      "original_filename": "Professor Leo Corpo.jpg"
+    },
+    "professor_leo/portrait.jpg": {
+      "sha256": "35385b6254caf0136dae2d37fa596183984bd6254d645726b7e36879eda75a6d",
+      "bytes": 170396,
+      "width": 892,
+      "height": 1086,
+      "original_filename": "Professor Leo Retrato.jpg"
+    },
+    "robo/body.jpg": {
+      "sha256": "f1c87c7b22febc94b4b9dc4cfd1a44de4e52a009417a9d3e6787adbfda370691",
+      "bytes": 103586,
+      "width": 587,
+      "height": 1086,
+      "original_filename": "Robot Corpo.jpg"
+    },
+    "robo/portrait.jpg": {
+      "sha256": "228013131906ebca1d267873b6dbf719c2010aa25216209d4777c233c9d08e74",
+      "bytes": 154771,
+      "width": 853,
+      "height": 1086,
+      "original_filename": "Robot Retrato.jpg"
+    },
+    "rody/body.jpg": {
+      "sha256": "0bda06e730936258ac2b49fb4d58b62bac2009a3e57ded565667519268ee33f7",
+      "bytes": 75580,
+      "width": 696,
+      "height": 1086,
+      "original_filename": "Rody Corpo.jpg"
+    },
+    "rody/portrait.jpg": {
+      "sha256": "19f3155da081753ae86ef3b3346090da74ea5ef6a05a2fab9ae58baf4fe0b068",
+      "bytes": 133556,
+      "width": 864,
+      "height": 1086,
+      "original_filename": "Rody Retrato.jpg"
+    },
+    "tico/body.jpg": {
+      "sha256": "f07a5fb95d6a2381bcfbc7a7203931c79b091ebc850bb48ea358305a509de9e1",
+      "bytes": 86407,
+      "width": 569,
+      "height": 1086,
+      "original_filename": "Tico Corpo.jpg"
+    },
+    "tico/portrait.jpg": {
+      "sha256": "ecae68d3c47447ac362162e2c125f1d0a2c4a61168822bb066fb08338658430b",
+      "bytes": 141935,
+      "width": 827,
+      "height": 1024,
+      "original_filename": "Tico Retrato.jpg"
+    }
+  }
+}

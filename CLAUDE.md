@@ -1,0 +1,46 @@
+# CLAUDE.md — Fut Rody (motor de produção de série 3D infantil)
+
+Regras permanentes. Valem para toda sessão, sem exceção, salvo mudança explícita do responsável pelo projeto.
+
+## Contexto
+- Série infantil de animação 3D profissional **Fut Rody**. Este repositório é o **motor de produção** (pipeline), não um aplicativo.
+- O responsável usa **somente um celular Android**. Toda programação, configuração, processamento, automação e teste é feito por Claude em ambiente remoto Linux / GitHub Actions. Nada deve exigir PC, instalação local ou interface gráfica do usuário.
+- Idioma da conversa e dos documentos: **português do Brasil**. Identificadores de código em inglês.
+
+## Etapas e aprovação
+- Trabalhar **por etapas**. Ao concluir uma etapa, **parar e aguardar aprovação** do responsável. Não iniciar a seguinte por conta própria.
+- **Etapa 1 (concluída, aguardando aprovação):** referências imutáveis, cadastro, estrutura, Blender headless, workflow de teste.
+- **Proibido, até ordem expressa:** aplicativo, interface, APK, site.
+- Não criar Pull Request sem pedido explícito. Desenvolver na branch designada para a sessão.
+
+## Personagens (elenco canônico)
+Rody, Bolinha, Luna Negra, Robô, Max e Professor Leo. Cadastro em `characters/characters.json`.
+- **Rody é obrigatoriamente CANHOTO.** Mão dominante esquerda em rig, animação, cena e QA.
+- **Proibido espelhar** (escala negativa, flip de rig/animação/render) qualquer personagem: tornaria Rody destro e inverteria logotipos. Use `engine/guards.py`.
+- **Nenhuma aparência, uniforme ou proporção pode ser alterada sem autorização explícita** do responsável, registrada antes em `governance/AUTHORIZATIONS.md`. Isso inclui cores, penteado, logotipo, acessórios, escala e proporções entre personagens.
+- Não inventar detalhes de personagem não visíveis nas referências. Se faltar informação, registrar como pendente e perguntar.
+- "Tico" tem referências no repositório mas **não** é do elenco canônico até decisão do responsável.
+
+## Referências originais imutáveis
+- `references/originals/**` e `references/MANIFEST.json` **nunca** são editados, sobrescritos, recomprimidos, renomeados ou apagados. Estão com permissão de somente leitura e protegidos por SHA-256.
+- Antes de qualquer trabalho de produção, e em CI, rodar `python3 -I tools/refs.py verify`. Divergência = parar e avisar.
+- Trabalho derivado (recortes, model sheets, texturas) vai para pastas próprias, nunca sobre os originais. Novas referências entram como **novos arquivos** e novo registro, com aprovação.
+
+## Honestidade e resultados
+- **Não inventar resultados.** Só afirmar que algo funciona se foi executado e verificado; mostrar falhas como falhas, com a saída real.
+- Distinguir sempre: *executado e verificado* / *escrito mas não executado* / *não feito*.
+- Renders de teste que usam cartões planos das referências **não são modelos de personagem** e não podem ser apresentados como tais.
+
+## Custos e ferramentas
+- **Nenhum serviço pago.** Apenas software livre/gratuito: Blender, Python, FFmpeg, GitHub Actions (cota gratuita), ferramentas open-source de voz.
+- Blender com **versão fixa** (4.2.9 LTS) instalado por `tools/setup_blender.sh` com SHA-256 verificado. Render em CI: **Cycles CPU**, headless (`blender -b -noaudio`), sem dependência de GPU/tela.
+- Respeitar licenças; não usar material protegido de terceiros nem clonar voz de pessoas reais.
+
+## Estrutura
+`references/` originais + manifesto · `characters/` cadastro · `models/` 3D · `animation/` movimentos · `voices/` · `sets/` cenários · `scripts/` roteiros · `engine/` código Blender/Python · `render/` perfis · `qa/` controle de qualidade · `episodes/` histórico · `governance/` autorizações · `tools/` utilitários · `docs/`.
+
+## Qualidade e segurança
+- Todo render passa por QA automatizado (`qa/`) e o resultado fica registrado; falhou, não publica como "pronto".
+- Saídas pesadas (renders, vídeos) vão como artefatos de CI ou fora do git; não versionar binários grandes sem necessidade.
+- Dados pessoais do responsável não entram em arquivos, commits, nomes de artefatos ou serviços externos.
+- Código de teste/CI com `permissions` mínimas; sem segredos no repositório.

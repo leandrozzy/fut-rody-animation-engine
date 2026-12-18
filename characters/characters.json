@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "series": "Fut Rody",
+  "notes": [
+    "Cadastro canônico do elenco. A fonte de verdade visual são SEMPRE as imagens em references/originals/; as descrições abaixo são observações escritas a partir delas e não as substituem.",
+    "Nenhum campo de aparência, uniforme ou proporção pode ser alterado sem autorização explícita do responsável (ver CLAUDE.md e governance/AUTHORIZATIONS.md).",
+    "Proporções (altura em cabeças, razão cabeça/corpo, etc.) ainda NÃO foram medidas nem aprovadas: ficam como 'pending_model_sheet' até a etapa de model sheet ser aprovada."
+  ],
+  "canonical_cast": ["rody", "bolinha", "luna_negra", "robo", "max", "professor_leo"],
+  "characters": {
+    "rody": {
+      "display_name": "Rody",
+      "role": "Protagonista (garoto jogador de futebol)",
+      "kind": "human_child",
+      "locked_traits": {
+        "handedness": "left",
+        "handedness_source": "Regra do responsável pelo projeto (não é visível nas referências, que mostram pose estática frontal).",
+        "handedness_rule": "Rody é obrigatoriamente CANHOTO. Em toda animação, rig e cena: mão dominante = esquerda. É proibido espelhar (escala negativa em X) o personagem, o rig ou animações para obter poses."
+      },
+      "appearance_observed": {
+        "skin": "pele morena/bronzeada, bochechas coradas",
+        "hair": "cabelo castanho-escuro, curto e volumoso, desalinhado no topo",
+        "eyes": "olhos grandes castanhos, sobrancelhas grossas e expressivas, sorriso aberto com dentes",
+        "uniform": "camisa vermelha de manga curta com gola e punhos pretos e logotipo branco de ave no peito; calção preto com logotipo branco; meiões pretos longos com listras brancas; chuteiras pretas com detalhes vermelhos",
+        "accessories": "nenhum observado"
+      },
+      "proportions": "pending_model_sheet",
+      "references": ["references/originals/rody/body.jpg", "references/originals/rody/portrait.jpg"],
+      "voice": {"status": "pending", "notes": "Voz não definida. Nenhuma voz será escolhida sem aprovação."},
+      "model_3d": {"status": "not_started", "path": "models/rody/"}
+    },
+    "bolinha": {
+      "display_name": "Bolinha",
+      "role": "Mascote (bola de futebol falante)",
+      "kind": "living_object",
+      "locked_traits": {},
+      "appearance_observed": {
+        "skin": "corpo esférico de bola de futebol em gomos creme/branco e preto, com brilho dourado emissivo nas bordas dos gomos",
+        "hair": "não se aplica",
+        "eyes": "olhos grandes castanhos com brilho, sobrancelhas pretas grossas, boca grande aberta sorrindo com língua laranja",
+        "uniform": "tênis branco e preto com solado que emite luz amarela",
+        "accessories": "luvas brancas com punho; braços e pernas pretos finos"
+      },
+      "proportions": "pending_model_sheet",
+      "references": ["references/originals/bolinha/body.jpg", "references/originals/bolinha/portrait.jpg"],
+      "voice": {"status": "pending", "notes": "Voz não definida."},
+      "model_3d": {"status": "not_started", "path": "models/bolinha/"}
+    },
+    "luna_negra": {
+      "display_name": "Luna Negra",
+      "role": "Personagem do elenco (garota jogadora de futebol)",
+      "kind": "human_child",
+      "locked_traits": {},
+      "appearance_observed": {
+        "skin": "pele morena escura",
+        "hair": "cabelo cacheado castanho-escuro preso em rabo de cavalo alto com elástico vermelho, cachos soltos nas laterais",
+        "eyes": "olhos grandes castanhos com cílios marcados, sorriso suave",
+        "uniform": "camisa vermelha de manga curta com gola e punhos pretos e logotipo branco; calção preto com logotipo branco; meiões pretos longos com listras brancas; chuteiras pretas com detalhes vermelhos",
+        "accessories": "elástico de cabelo vermelho"
+      },
+      "proportions": "pending_model_sheet",
+      "references": ["references/originals/luna_negra/body.jpg", "references/originals/luna_negra/portrait.jpg"],
+      "naming_note": "Os arquivos originais se chamavam 'Luna Corpo/Retrato'. O nome 'Luna Negra' vem da lista informada pelo responsável. Confirmar se 'Negra' é parte do nome oficial.",
+      "voice": {"status": "pending", "notes": "Voz não definida."},
+      "model_3d": {"status": "not_started", "path": "models/luna_negra/"}
+    },
+    "robo": {
+      "display_name": "Robô",
+      "role": "Personagem robô companheiro",
+      "kind": "robot",
+      "locked_traits": {},
+      "appearance_observed": {
+        "skin": "carcaça branca perolada com detalhes em azul metálico; mãos e juntas pretas",
+        "hair": "não se aplica; duas antenas pretas com pontas azuis",
+        "eyes": "visor preto com rosto digital ciano sorridente (olhos em arco e boca)",
+        "uniform": "emblema circular azul brilhante com bola de futebol no peito; fones/orelhas azuis; botas brancas com solado azul",
+        "accessories": "nenhum observado (no retrato segura uma bola de futebol e faz sinal de positivo)"
+      },
+      "proportions": "pending_model_sheet",
+      "references": ["references/originals/robo/body.jpg", "references/originals/robo/portrait.jpg"],
+      "naming_note": "Arquivos originais se chamavam 'Robot Corpo/Retrato'.",
+      "voice": {"status": "pending", "notes": "Voz não definida (pode ser sintética; decisão do responsável)."},
+      "model_3d": {"status": "not_started", "path": "models/robo/"}
+    },
+    "max": {
+      "display_name": "Max",
+      "role": "Personagem do elenco (garoto jogador de futebol)",
+      "kind": "human_child",
+      "locked_traits": {},
+      "appearance_observed": {
+        "skin": "pele morena/bronzeada",
+        "hair": "cabelo castanho-escuro, curto, arrepiado e volumoso no topo",
+        "eyes": "olhos castanhos, sobrancelhas grossas, sorriso com dentes",
+        "uniform": "camisa azul de manga curta com gola e punhos pretos e logotipo branco; calção preto com logotipo branco; meiões pretos longos com listras brancas; chuteiras pretas com detalhes azuis",
+        "accessories": "nenhum observado"
+      },
+      "proportions": "pending_model_sheet",
+      "references": ["references/originals/max/body.png", "references/originals/max/portrait.png"],
+      "reference_quality_warning": "A referência de corpo (255x715 px) tem baixa resolução e contém um fragmento de régua ('4 cm') na borda esquerda, que NÃO faz parte do personagem. Recomenda-se fornecer uma versão de maior resolução (como arquivo novo; o original permanece imutável).",
+      "voice": {"status": "pending", "notes": "Voz não definida."},
+      "model_3d": {"status": "not_started", "path": "models/max/"}
+    },
+    "professor_leo": {
+      "display_name": "Professor Leo",
+      "role": "Treinador / mentor (adulto)",
+      "kind": "human_adult",
+      "locked_traits": {},
+      "appearance_observed": {
+        "skin": "pele morena",
+        "hair": "cabeça raspada/careca, sobrancelhas pretas grossas, bigode e barba de bode pretos",
+        "eyes": "olhos castanhos, sorriso largo com dentes",
+        "uniform": "jaqueta de treino vermelha com zíper, listras pretas nas mangas e logotipo branco no peito; camiseta branca por baixo; calça de treino preta com listras brancas laterais e logotipo branco; tênis pretos e brancos",
+        "accessories": "apito prateado em cordão preto; relógio digital preto no pulso (no retrato aparece no punho esquerdo); brinco de brilhante na orelha"
+      },
+      "proportions": "pending_model_sheet",
+      "references": ["references/originals/professor_leo/body.jpg", "references/originals/professor_leo/portrait.jpg"],
+      "voice": {"status": "pending", "notes": "Voz não definida."},
+      "model_3d": {"status": "not_started", "path": "models/professor_leo/"}
+    }
+  },
+  "unregistered_references": {
+    "tico": {
+      "status": "awaiting_user_decision",
+      "note": "O repositório contém referências de um personagem 'Tico' (goleiro: camisa verde-limão com raios verde-escuros, luvas, cabelo castanho cacheado curto), que NÃO consta na lista de personagens informada. As imagens foram preservadas como originais imutáveis, mas Tico NÃO faz parte do elenco canônico até o responsável decidir.",
+      "references": ["references/originals/tico/body.jpg", "references/originals/tico/portrait.jpg"]
+    }
+  },
+  "shared_assets": {
+    "team_logo": {
+      "description": "Logotipo branco estilizado de ave, presente nas camisas, calções e agasalho. Deve ser reproduzido exatamente como nas referências e nunca espelhado.",
+      "status": "needs_vector_extraction_approval"
+    }
+  }
+}

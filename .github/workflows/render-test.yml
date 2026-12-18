@@ -1,0 +1,70 @@
+name: Teste de renderização (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      samples:
+        description: "Amostras Cycles do still (vídeo usa metade)"
+        default: "32"
+      frames:
+        description: "Quadros do vídeo de teste"
+        default: "24"
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verificar referências imutáveis e cadastro
+        run: python3 -I tools/refs.py verify
+
+      - name: Dependências de sistema do Blender
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1
+
+      - name: Cache do Blender
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/fut-rody/blender
+          key: blender-4.2.9-linux-x64
+
+      - name: Instalar Blender (versão fixa, SHA-256 verificado)
+        id: blender
+        run: echo "bin=$(tools/setup_blender.sh)" >> "$GITHUB_OUTPUT"
+
+      - name: Renderizar (Cycles CPU, headless)
+        run: |
+          "${{ steps.blender.outputs.bin }}" -b -noaudio --python engine/render_test.py -- \
+            --out out --samples "${{ inputs.samples }}" --frames "${{ inputs.frames }}"
+
+      - name: Controle de qualidade
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 -I qa/check_render.py out
+
+      - name: Registrar ambiente real da execução
+        if: always()
+        run: |
+          mkdir -p out
+          {
+            echo "commit: $GITHUB_SHA"
+            echo "run: $GITHUB_RUN_ID"
+            echo "runner: $RUNNER_OS $RUNNER_ARCH"
+            echo "blender: $("${{ steps.blender.outputs.bin }}" -b --version | head -1)"
+            echo "cpu: $(nproc) núcleos"
+          } > out/environment.txt
+
+      - name: Publicar resultado como artefato
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fut-rody-render-test
+          path: out/
+          if-no-files-found: error
+          retention-days: 30
