@@ -1,0 +1,20 @@
+{
+ "arquivo": "out/video/ep001_piloto.mp4",
+ "duracao_s": 15.0,
+ "fps": 24.0,
+ "tamanho": "720x1280",
+ "audio_mean_db": -24.3,
+ "luminancia_min": 202.2,
+ "mudanca_min_entre_amostras": 0.45,
+ "checks": {
+  "duracao_ok": true,
+  "resolucao_ok": true,
+  "fps_ok": true,
+  "codec_h264": true,
+  "audio_presente": true,
+  "sem_quadro_preto": true,
+  "sem_congelamento": true,
+  "sem_superexposicao": true
+ },
+ "aprovado": true
+}

@@ -25,3 +25,17 @@ Cinco modelos restantes (Luna, Robot, Max, Professor Leo, Tico): **não recebido
 - Expressões faciais (WP3): não iniciadas — as malhas não têm boca/olhos separados; exigirá shape keys ou texturas animadas.
 
 ## WP3–WP14: ⬜ não iniciados (ver PLANO.md). O app Android, backend, vozes, roteirista de IA e render de episódio **não existem ainda**; dependem das decisões/credenciais em DECISOES.md.
+
+## 2026-12-18 — Piloto ep001 (15 s) produzido pelo pipeline
+
+**Executado e verificado** (GitHub Actions, run 50288079202, sucesso):
+- Cena procedural (campo, gol com rede, céu, árvores) + Rody (perna esquerda) e Bolinha (perna direita **provisória**) com rigs v2; animação FK (corrida, chute, comemoração); bola com física (gravidade, quique, rolagem, rede) e posição do pé no chute.
+- Validação automática da bola/chutes: velocidade máx. 7,3 m/s, 0 saltos, nunca abaixo do piso, chutes com a perna dominante, contato ≤ 0,22 m, gol no quadro 194 (8,04 s).
+- Áudio: falas (Piper pt-BR, vozes **provisórias**), trilha instrumental original procedural (124 BPM), efeitos de chute/rede/torcida; mixagem com ducking.
+- Render Cycles CPU, 12 shards × 30 quadros, 720x1280 @ 24 fps, 24 amostras (+denoise); vídeo H.264/AAC 15 s, 4,5 MB.
+- QA de vídeo automática aprovada (`episodes/ep001_piloto/output/qa_video.json`).
+- Primeira execução reprovada no QA (imagem superexposta) → corrigida (céu/exposição) e re-renderizada.
+
+**Limitações reais:** lábios não articulam (malha Meshy sem boca separada: só pulsos de cabeça/corpo); movimentos FK procedurais simples; cenário low-poly estilizado; alturas e pernas de Bolinha são provisórias; vozes sintéticas derivadas de vozes masculinas adultas (pitch). Nenhum modelo aprovado pelo proprietário.
+
+**Não feito ainda:** backend (fila persistente/cancelar/recuperar/cache), APK Android, player no app, link de instalação, geração de roteiro por IA (requer credencial), memória narrativa.

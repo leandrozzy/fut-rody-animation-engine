@@ -1,0 +1,68 @@
+{
+ "duration_s": 15.0,
+ "peak": 0.89,
+ "rms_db": -24.1,
+ "lines": [
+  {
+   "actor": "rody",
+   "t": 0.5,
+   "duration": 1.408,
+   "text": "Bora, Bolinha!",
+   "voice": "crianca_m_jeff"
+  },
+  {
+   "actor": "bolinha",
+   "t": 3.8,
+   "duration": 1.187,
+   "text": "Toma, Rody!",
+   "voice": "animada_bolinha"
+  },
+  {
+   "actor": "rody",
+   "t": 8.8,
+   "duration": 0.944,
+   "text": "Golaço!",
+   "voice": "crianca_m_jeff"
+  },
+  {
+   "actor": "bolinha",
+   "t": 10.0,
+   "duration": 1.385,
+   "text": "Isso aí, campeão!",
+   "voice": "animada_bolinha"
+  }
+ ],
+ "events_used": [
+  {
+   "t": 2.6,
+   "type": "kick",
+   "actor": "rody"
+  },
+  {
+   "t": 4.7,
+   "type": "kick",
+   "actor": "bolinha"
+  },
+  {
+   "t": 7.4,
+   "type": "shot",
+   "actor": "rody"
+  },
+  {
+   "t": 8.042,
+   "type": "goal"
+  }
+ ],
+ "voices": {
+  "_nota": "Atribuições PROVISÓRIAS do piloto. Voz permanente só após escolha do proprietário no aplicativo.",
+  "rody": "crianca_m_jeff",
+  "bolinha": "animada_bolinha",
+  "luna": null,
+  "robo": "tecnologica_robo",
+  "max": null,
+  "professor_leo": null,
+  "tico": null
+ },
+ "music": "procedural original, 124 BPM, Dó–Lám–Fá–Sol",
+ "provisional_voices": true
+}
