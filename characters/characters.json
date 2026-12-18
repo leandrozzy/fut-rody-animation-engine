@@ -39,7 +39,8 @@
       "proportions": "pending_model_sheet",
       "references": [
         "references/originals/rody/body.jpg",
-        "references/originals/rody/portrait.jpg"
+        "references/originals/rody/portrait.jpg",
+        "references/originals/rody/sheet.png"
       ],
       "voice": {
         "status": "pending",
@@ -49,7 +50,6 @@
         "status": "not_started",
         "path": "models/rody/"
       },
-      "reference_gap": "Falta a prancha (sheet) do Rody: o responsável mencionou 7 imagens novas, mas só 6 chegaram (sem Rody).",
       "dominant_leg": "left"
     },
     "bolinha": {

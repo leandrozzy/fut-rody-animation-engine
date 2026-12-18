@@ -30,7 +30,7 @@ ORIGINAL_NAMES = {
     "professor_leo/body.jpg": "Professor Leo Corpo.jpg",
     "professor_leo/portrait.jpg": "Professor Leo Retrato.jpg",
     "tico/body.jpg": "Tico Corpo.jpg", "tico/portrait.jpg": "Tico Retrato.jpg",
-    "bolinha/sheet.png": "Bolinha.png", "luna/sheet.png": "Luna.png", "max/sheet.png": "Max.png",
+    "rody/sheet.png": "Rody.png", "bolinha/sheet.png": "Bolinha.png", "luna/sheet.png": "Luna.png", "max/sheet.png": "Max.png",
     "professor_leo/sheet.png": "Professor Leo.png", "robo/sheet.png": "Robot.png",
     "tico/sheet.png": "Tico.png",
 }

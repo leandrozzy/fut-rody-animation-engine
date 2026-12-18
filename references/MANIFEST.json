@@ -140,6 +140,13 @@
       "width": 1448,
       "height": 1086,
       "original_filename": "Tico.png"
+    },
+    "rody/sheet.png": {
+      "sha256": "bd81b41bf9dc5f97a5e6d330902f509cfe9e69c51d55a9bf6ddb198ca109780b",
+      "bytes": 1979289,
+      "width": 1448,
+      "height": 1086,
+      "original_filename": "Rody.png"
     }
   }
 }
