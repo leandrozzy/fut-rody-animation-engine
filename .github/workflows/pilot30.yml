@@ -46,7 +46,7 @@ jobs:
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1
           export BLENDER_BIN="$(tools/setup_blender.sh)"; A=$(( ${{ matrix.shard }} * 30 + 1 ))
-          python3 -I engine/scene_render.py --phase render --work work --frames "$A-$((A+29))"
+          python3 -m venv .venv && .venv/bin/pip install --quiet numpy && .venv/bin/python -I engine/scene_render.py --phase render --work work --frames "$A-$((A+29))"
       - uses: actions/upload-artifact@v4
         with: {name: "frames-${{ matrix.shard }}", path: work/frames/, retention-days: 7}
   compose:
@@ -60,6 +60,6 @@ jobs:
         with: {pattern: "frames-*", path: work/frames, merge-multiple: true}
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          python3 -I engine/scene_render.py --phase compose --work work --out ep002_piloto.mp4
+          python3 -m venv .venv && .venv/bin/pip install --quiet numpy && .venv/bin/python -I engine/scene_render.py --phase compose --work work --out ep002_piloto.mp4
       - uses: actions/upload-artifact@v4
         with: {name: ep002-piloto, path: "ep002_piloto.mp4\nep002_piloto.mp4.report.json", retention-days: 30}
