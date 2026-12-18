@@ -13,7 +13,8 @@ android {
         }
     }
     buildTypes {
-        release { isMinifyEnabled = false; if (System.getenv("KEYSTORE_FILE") != null) signingConfig = signingConfigs.getByName("release") }
+        debug { manifestPlaceholders["cleartext"] = "true" }
+        release { manifestPlaceholders["cleartext"] = "false"; isMinifyEnabled = false; if (System.getenv("KEYSTORE_FILE") != null) signingConfig = signingConfigs.getByName("release") }
     }
     buildFeatures { compose = true }
     composeOptions { kotlinCompilerExtensionVersion = "1.5.14" }

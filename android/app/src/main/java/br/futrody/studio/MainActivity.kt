@@ -71,11 +71,11 @@ fun Login(onOk: () -> Unit) {
 @Composable
 fun Main(logout: () -> Unit) {
     var tab by remember { mutableIntStateOf(0) }; var watch by remember { mutableStateOf<JSONObject?>(null) }
-    val tabs = listOf("Início" to Icons.Default.Home, "Personagens" to Icons.Default.Person, "Criar" to Icons.Default.Add, "Biblioteca" to Icons.Default.PlayArrow, "Config." to Icons.Default.Settings)
+    val tabs = listOf("Início" to Icons.Default.Home, "Personagens" to Icons.Default.Person, "Criar" to Icons.Default.Add, "Biblioteca" to Icons.Default.PlayArrow, "Estúdio" to Icons.Default.Star, "Config." to Icons.Default.Settings)
     Scaffold(bottomBar = { NavigationBar { tabs.forEachIndexed { i, t -> NavigationBarItem(tab == i && watch == null, { tab = i; watch = null }, { Icon(t.second, null) }, label = { Text(t.first, maxLines = 1) }) } } }) { pad ->
         Box(Modifier.padding(pad).padding(12.dp)) {
             if (watch != null) Player(watch!!) { watch = null }
-            else when (tab) { 0 -> Home(); 1 -> Characters(); 2 -> Create { watch = it }; 3 -> Library { watch = it }; else -> Settings(logout) }
+            else when (tab) { 0 -> Home(); 1 -> Characters(); 2 -> Create { watch = it }; 3 -> Library { watch = it }; 4 -> Studio(); else -> Settings(logout) }
         }
     }
 }
@@ -116,15 +116,15 @@ fun CharacterEditor(c: JSONObject, changed: () -> Unit, back: () -> Unit) {
     var age by remember { mutableStateOf(c.opt("age").takeIf { it != JSONObject.NULL }?.toString() ?: "") }
     var pers by remember { mutableStateOf(c.opt("personality").takeIf { it != JSONObject.NULL }?.toString() ?: "") }
     var msg by remember { mutableStateOf("") }; var voices by remember { mutableStateOf(listOf<JSONObject>()) }; var viewer by remember { mutableStateOf(false) }
-    var mp by remember { mutableStateOf<MediaPlayer?>(null) }
-    LaunchedEffect(Unit) { voices = Api.call("GET", "/api/voices").arr().list() }
+    var mp by remember { mutableStateOf<MediaPlayer?>(null) }; var modelUrl by remember { mutableStateOf("") }
+    LaunchedEffect(Unit) { voices = Api.call("GET", "/api/voices").arr().list(); modelUrl = Api.url(Api.call("GET", "/api/characters/$id/model").obj().optString("url")) }
     DisposableEffect(Unit) { onDispose { mp?.release() } }
     Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         TextButton(back) { Text("← Voltar") }
         Text(c.getString("name"), style = MaterialTheme.typography.headlineSmall)
         Button({ viewer = !viewer }) { Text(if (viewer) "Ocultar 3D" else "Ver modelo 3D") }
-        if (viewer) AndroidView({ x -> WebView(x).apply { settings.javaScriptEnabled = true
-            loadDataWithBaseURL("https://localhost", "<html><body style='margin:0'><script type='module' src='https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js'></script><model-viewer src='${Api.url("/models/$id.glb")}' camera-controls auto-rotate style='width:100%;height:320px'></model-viewer></body></html>", "text/html", "utf-8", null) } }, Modifier.fillMaxWidth().height(320.dp))
+        if (viewer && modelUrl.isNotEmpty()) AndroidView({ x -> WebView(x).apply { settings.javaScriptEnabled = true
+            loadDataWithBaseURL("https://localhost", "<html><body style='margin:0'><script type='module' src='https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js'></script><model-viewer src='$modelUrl' camera-controls auto-rotate style='width:100%;height:320px'></model-viewer></body></html>", "text/html", "utf-8", null) } }, Modifier.fillMaxWidth().height(320.dp))
         OutlinedTextField(h, { h = it }, label = { Text("Altura (m)") }, modifier = Modifier.fillMaxWidth())
         OutlinedTextField(age, { age = it }, label = { Text("Idade") }, modifier = Modifier.fillMaxWidth())
         OutlinedTextField(pers, { pers = it }, label = { Text("Personalidade") }, modifier = Modifier.fillMaxWidth())
@@ -246,5 +246,32 @@ fun Settings(logout: () -> Unit) {
         if (msg.isNotEmpty()) Text(msg)
         Text("Diagnóstico", style = MaterialTheme.typography.titleMedium); Text("Servidor: ${Api.base}"); Text("Estado dos provedores: $cur")
         OutlinedButton(logout) { Text("Sair") }
+    }
+}
+
+@Composable
+fun Studio() {
+    val scope = rememberCoroutineScope(); var series by remember { mutableStateOf(listOf<JSONObject>()) }; var motions by remember { mutableStateOf(listOf<JSONObject>()) }
+    var usage by remember { mutableStateOf("") }; var scen by remember { mutableStateOf(listOf<JSONObject>()) }; var idea by remember { mutableStateOf("") }; var msg by remember { mutableStateOf("") }
+    var sb by remember { mutableStateOf(listOf<JSONObject>()) }; var epId by remember { mutableStateOf("") }
+    LaunchedEffect(Unit) { series = Api.call("GET", "/api/series").arr().list(); motions = Api.call("GET", "/api/motions").arr().list(); usage = Api.call("GET", "/api/usage").body; scen = Api.call("GET", "/api/scenarios").arr().list() }
+    Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text("Temporadas e continuidade", style = MaterialTheme.typography.titleMedium)
+        for (s in series) { Text("Série: ${s.optString("title")} — temporadas ${s.optJSONArray("seasons")}")
+            s.optJSONArray("episodes")?.list()?.forEach { Text("  T${it.optInt("season")}E${it.optInt("number")}: ${it.optString("idea").take(40)} (${it.optString("status")})") }
+            Text("Memória narrativa: ${s.optJSONArray("memory")?.length() ?: 0} episódio(s) registrados") }
+        Text("Storyboard", style = MaterialTheme.typography.titleMedium)
+        OutlinedTextField(epId, { epId = it }, label = { Text("Nº do episódio") }, modifier = Modifier.fillMaxWidth())
+        Button({ scope.launch { val r = Api.call("GET", "/api/episodes/$epId/storyboard"); if (r.ok) sb = r.arr().list() else msg = r.error() } }) { Text("Ver storyboard") }
+        for (c in sb) Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(8.dp)) { Text("Cena ${c.optInt("idx") + 1} • ${c.optInt("duration_s")}s • câmera: ${c.optString("camera")}"); Text(c.optString("summary"))
+            c.optJSONArray("beats")?.list()?.forEach { Text("  ${it.optDouble("t")}s ${it.optString("type")} ${it.optString("actor")} ${it.optString("text")}") } } }
+        Text("Cenários", style = MaterialTheme.typography.titleMedium); Text("Catálogo ainda sem modelos 3D: o motor usa campo procedural.")
+        OutlinedTextField(idea, { idea = it }, label = { Text("Ideia (para recomendação por IA)") }, modifier = Modifier.fillMaxWidth())
+        Button({ scope.launch { val r = Api.call("POST", "/api/scenarios/recommend_ai", JSONObject().put("idea", idea)); if (r.ok) { scen = r.arr().list(); msg = "" } else msg = r.error() } }) { Text("Recomendar com IA") }
+        for (c in scen) Text("• ${c.optString("name")} ${c.optString("motivo")}")
+        Text("Biblioteca de movimentos", style = MaterialTheme.typography.titleMedium)
+        for (m in motions) Text("• ${m.optString("id")}: ${m.optString("source")} — ${m.optString("qualidade")}")
+        Text("Custos / consumo", style = MaterialTheme.typography.titleMedium); Text(usage)
+        if (msg.isNotEmpty()) Text(msg, color = MaterialTheme.colorScheme.error)
     }
 }
