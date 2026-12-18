@@ -1,0 +1,7 @@
+models_source/
+references/
+backend/data/
+out/
+.git/
+android/
+dist/

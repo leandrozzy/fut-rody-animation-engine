@@ -1,0 +1,11 @@
+services:
+  studio:
+    build: .
+    ports: ["8080:8080"]
+    volumes: ["futrody-data:/data"]
+    environment:
+      FUTRODY_OPEN_REGISTRATION: "0"   # após criar o administrador (1º cadastro), feche o cadastro
+      FUTRODY_LLM_DAILY: "40"
+      FUTRODY_VOICE_CHARS_DAILY: "20000"
+    restart: unless-stopped
+volumes: {futrody-data: {}}
