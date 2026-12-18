@@ -71,7 +71,7 @@ def build_environment(plan):
         if n.type != "OUTPUT_WORLD": nt.nodes.remove(n)
     sky = nt.nodes.new("ShaderNodeTexSky"); sky.sky_type = "NISHITA"; sky.sun_elevation = math.radians(38); sky.sun_rotation = math.radians(40)
     sky.sun_size = math.radians(1.2); sky.altitude = 0; sky.air_density = 1.0; sky.dust_density = 0.6
-    bg = nt.nodes.new("ShaderNodeBackground"); bg.inputs["Strength"].default_value = 1.0
+    bg = nt.nodes.new("ShaderNodeBackground"); bg.inputs["Strength"].default_value = 0.45
     nt.links.new(sky.outputs["Color"], bg.inputs["Color"]); nt.links.new(bg.outputs["Background"], nt.nodes["World Output"].inputs["Surface"])
     # gramado com listras de corte
     bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, 0)); g = bpy.context.active_object; g.name = "gramado"; g.scale = (90, 60, 1)
@@ -445,7 +445,7 @@ def main():
     sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.samples = a.samples; sc.cycles.use_adaptive_sampling = True
     sc.cycles.use_denoising = True; sc.cycles.denoiser = "OPENIMAGEDENOISE"; sc.cycles.max_bounces = 4; sc.cycles.diffuse_bounces = 2; sc.cycles.glossy_bounces = 2
     sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = fmt["width"], fmt["height"], a.scale
-    sc.view_settings.view_transform = "AgX"; sc.render.image_settings.file_format = "PNG"; sc.render.use_motion_blur = True; sc.cycles.motion_blur_position = "CENTER"
+    sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Punchy"; sc.view_settings.exposure = -0.4; sc.render.image_settings.file_format = "PNG"; sc.render.use_motion_blur = True; sc.cycles.motion_blur_position = "CENTER"
     sc.render.motion_blur_shutter = 0.4
     A, B = (int(x) for x in a.render.split("-")) if a.render else (1, N)
     (out / "frames").mkdir(exist_ok=True); sc.render.filepath = str(out / "frames" / "f_"); sc.frame_start, sc.frame_end = A, B

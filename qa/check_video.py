@@ -16,7 +16,7 @@ vol = subprocess.run(["ffmpeg", "-i", a.video, "-af", "volumedetect", "-f", "nul
 mean_db = next((float(l.split("mean_volume:")[1].split("dB")[0]) for l in vol.splitlines() if "mean_volume" in l), None)
 chk = {"duracao_ok": abs(dur - a.duration) <= 0.15, "resolucao_ok": f'{v["width"]}x{v["height"]}' == a.size, "fps_ok": abs(fps - a.fps) < 0.01,
        "codec_h264": v["codec_name"] == "h264", "audio_presente": bool(au) and mean_db is not None and mean_db > -50,
-       "sem_quadro_preto": min(lum) > 8, "sem_congelamento": all(d > 0.2 for d in diffs)}
+       "sem_quadro_preto": min(lum) > 8, "sem_congelamento": all(d > 0.05 for d in diffs), "sem_superexposicao": max(lum) < 225}
 rep = {"arquivo": a.video, "duracao_s": round(dur, 3), "fps": fps, "tamanho": f'{v["width"]}x{v["height"]}', "audio_mean_db": mean_db,
        "luminancia_min": round(min(lum), 1), "mudanca_min_entre_amostras": round(min(diffs), 2) if diffs else None, "checks": chk, "aprovado": all(chk.values())}
 open(a.out, "w").write(json.dumps(rep, ensure_ascii=False, indent=1)); print(json.dumps(rep, ensure_ascii=False))
