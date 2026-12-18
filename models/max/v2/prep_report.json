@@ -1,0 +1,64 @@
+{
+  "character": "max",
+  "source": "models_source/v2/Max.fbx",
+  "source_sha256": "078480c23eb984a238545a8142f46cb03e1dde617919b09dbb1507330b4471b7",
+  "original": {
+    "tris": 741286,
+    "verts": 370631,
+    "bbox_min": [
+      -0.823,
+      -0.2077,
+      -0.9516
+    ],
+    "bbox_max": [
+      0.8231,
+      0.2082,
+      0.9484
+    ],
+    "size": [
+      1.6461,
+      0.4159,
+      1.9
+    ],
+    "has_uv": true,
+    "signed_volume": 0.10756,
+    "connected_components": 1,
+    "largest_components": [
+      370631
+    ],
+    "negative_scale": false,
+    "rotation_euler_deg": [
+      -0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "derived": {
+    "tris": 80000,
+    "verts": 39988,
+    "bbox_min": [
+      -0.8231,
+      -0.2079,
+      0.0001
+    ],
+    "bbox_max": [
+      0.8232,
+      0.208,
+      1.9002
+    ],
+    "size": [
+      1.6463,
+      0.4159,
+      1.9001
+    ],
+    "has_uv": true,
+    "signed_volume": 0.1075,
+    "decimate_ratio": 0.10792,
+    "connected_components": 1
+  },
+  "outputs": {
+    "max_preview.glb": 2539572,
+    "max_prep.blend": 14633232
+  },
+  "seconds": 15.1
+}

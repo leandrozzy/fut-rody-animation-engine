@@ -1,0 +1,64 @@
+{
+  "character": "professor_leo",
+  "source": "models_source/v2/Professor Leo.fbx",
+  "source_sha256": "3796cc91e0a978e0ff51193697655a5a38947a882255e22585abfd62ddd49ee9",
+  "original": {
+    "tris": 681056,
+    "verts": 340522,
+    "bbox_min": [
+      -0.9515,
+      -0.2151,
+      -0.9231
+    ],
+    "bbox_max": [
+      0.9514,
+      0.2188,
+      0.9228
+    ],
+    "size": [
+      1.9029,
+      0.4339,
+      1.8459
+    ],
+    "has_uv": true,
+    "signed_volume": 0.14915,
+    "connected_components": 1,
+    "largest_components": [
+      340522
+    ],
+    "negative_scale": false,
+    "rotation_euler_deg": [
+      -0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "derived": {
+    "tris": 80000,
+    "verts": 39994,
+    "bbox_min": [
+      -0.9514,
+      -0.2171,
+      0.0
+    ],
+    "bbox_max": [
+      0.9514,
+      0.217,
+      1.8459
+    ],
+    "size": [
+      1.9028,
+      0.4341,
+      1.8458
+    ],
+    "has_uv": true,
+    "signed_volume": 0.14907,
+    "decimate_ratio": 0.11746,
+    "connected_components": 1
+  },
+  "outputs": {
+    "professor_leo_prep.blend": 14916504,
+    "professor_leo_preview.glb": 2470448
+  },
+  "seconds": 15.7
+}

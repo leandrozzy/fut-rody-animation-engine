@@ -1,0 +1,25 @@
+{
+  "character": "professor_leo",
+  "rig_type": "humanoid",
+  "landmarks": {
+    "H": 1.8459,
+    "za": 1.367,
+    "ya": 0.0712,
+    "wt": 0.2027,
+    "sx": 0.1723,
+    "ex": 0.5229,
+    "wx": 0.7956,
+    "xmax": 0.9514,
+    "crotch": 0.6951,
+    "lx": 0.1415,
+    "hip_z": 0.7505,
+    "knee_z": 0.4629,
+    "ank_z": 0.1384,
+    "ytoe": -0.2171,
+    "yheel": 0.1786,
+    "neck_z": 1.4316
+  },
+  "bones": 20,
+  "unweighted_vertices": 0,
+  "verts": 39994
+}

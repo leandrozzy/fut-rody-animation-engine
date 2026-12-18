@@ -1,0 +1,18 @@
+{
+  "character": "bolinha",
+  "rig_type": "ball",
+  "landmarks": {
+    "H": 1.9031,
+    "R": 0.6798,
+    "zc": 1.179,
+    "lx": 0.3598,
+    "ytoe": -0.4646,
+    "ax": 0.7116,
+    "az_hi": 1.3763,
+    "az_lo": 0.3435,
+    "ball_bottom": 0.4992
+  },
+  "bones": 14,
+  "unweighted_vertices": 0,
+  "verts": 40000
+}

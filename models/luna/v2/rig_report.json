@@ -1,0 +1,25 @@
+{
+  "character": "luna",
+  "rig_type": "humanoid",
+  "landmarks": {
+    "H": 1.9028,
+    "za": 1.1496,
+    "ya": -0.0671,
+    "wt": 0.1759,
+    "sx": 0.1495,
+    "ex": 0.4349,
+    "wx": 0.657,
+    "xmax": 0.7838,
+    "crotch": 0.5576,
+    "lx": 0.119,
+    "hip_z": 0.6147,
+    "knee_z": 0.3977,
+    "ank_z": 0.1427,
+    "ytoe": -0.3073,
+    "yheel": -0.0018,
+    "neck_z": 1.2162
+  },
+  "bones": 20,
+  "unweighted_vertices": 0,
+  "verts": 39150
+}

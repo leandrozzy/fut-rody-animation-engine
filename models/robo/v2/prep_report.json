@@ -1,0 +1,64 @@
+{
+  "character": "robo",
+  "source": "models_source/v2/Robot.fbx",
+  "source_sha256": "edafb948cb65a129dc98094b87e85d3e5be6064bb984c1915e6167509bf37a7c",
+  "original": {
+    "tris": 982606,
+    "verts": 491301,
+    "bbox_min": [
+      -0.8909,
+      -0.3129,
+      -0.9514
+    ],
+    "bbox_max": [
+      0.8904,
+      0.3131,
+      0.9519
+    ],
+    "size": [
+      1.7813,
+      0.626,
+      1.9033
+    ],
+    "has_uv": true,
+    "signed_volume": 0.2378,
+    "connected_components": 1,
+    "largest_components": [
+      491301
+    ],
+    "negative_scale": false,
+    "rotation_euler_deg": [
+      -0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "derived": {
+    "tris": 80000,
+    "verts": 39998,
+    "bbox_min": [
+      -0.8906,
+      -0.313,
+      0.0
+    ],
+    "bbox_max": [
+      0.8906,
+      0.3131,
+      1.9034
+    ],
+    "size": [
+      1.7812,
+      0.6261,
+      1.9034
+    ],
+    "has_uv": true,
+    "signed_volume": 0.23753,
+    "decimate_ratio": 0.08142,
+    "connected_components": 1
+  },
+  "outputs": {
+    "robo_preview.glb": 2694376,
+    "robo_prep.blend": 14932172
+  },
+  "seconds": 23.5
+}

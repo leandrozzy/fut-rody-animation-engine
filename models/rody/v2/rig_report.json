@@ -1,0 +1,25 @@
+{
+  "character": "rody",
+  "rig_type": "humanoid",
+  "landmarks": {
+    "H": 1.9034,
+    "za": 1.2753,
+    "ya": -0.006,
+    "wt": 0.176,
+    "sx": 0.1496,
+    "ex": 0.4456,
+    "wx": 0.6758,
+    "xmax": 0.8073,
+    "crotch": 0.5722,
+    "lx": 0.1268,
+    "hip_z": 0.6293,
+    "knee_z": 0.4051,
+    "ank_z": 0.1428,
+    "ytoe": -0.2452,
+    "yheel": 0.0957,
+    "neck_z": 1.3419
+  },
+  "bones": 20,
+  "unweighted_vertices": 0,
+  "verts": 39972
+}

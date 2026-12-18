@@ -97,6 +97,217 @@
         ],
         "note": "malha única estática de altíssima densidade; sem esqueleto, sem animação, sem separação de partes; escala normalizada (não é altura real)"
       }
+    },
+    "v2/Rody.fbx": {
+      "character": "rody",
+      "sha256": "e20cde49f5264a0e72f575c5ffad7f79d5c27e69a8484f856cc42c9d352b5c7e",
+      "bytes": 45449940,
+      "actual_format": "ZIP (exportação Meshy AI) com .fbx + texturas; modelo em T-pose",
+      "storage": "Git LFS",
+      "version": "v2 (branch modelos-fbx, commit 4a526c0)",
+      "contents": {
+        "Meshy_AI_Little_Soccer_Star_20261218_texture_fbx/Meshy_AI_Little_Soccer_Star_20261218_texture.fbx": {
+          "bytes": 33401756,
+          "sha256": "d05cebcfe7bc64f0ed178a9e47ad84a3a19f4629749614d8838cb71697bd7918"
+        },
+        "Meshy_AI_Little_Soccer_Star_20261218_texture_fbx/Meshy_AI_Little_Soccer_Star_20261218_texture.png": {
+          "bytes": 6398224,
+          "sha256": "d01864d9ff275f13547376726118ec857ba69d5437c45e8819056421c946daa8"
+        },
+        "Meshy_AI_Little_Soccer_Star_20261218_texture_fbx/Meshy_AI_Little_Soccer_Star_20261218_texture_metallic.png": {
+          "bytes": 26960,
+          "sha256": "6e4eb0ece5cc8b842d9deac892b2a8feb445d12aee4e4bb525c25e2c85e97143"
+        },
+        "Meshy_AI_Little_Soccer_Star_20261218_texture_fbx/Meshy_AI_Little_Soccer_Star_20261218_texture_normal.png": {
+          "bytes": 4482530,
+          "sha256": "b8cee66b813f31b7996a8de658dcb99ee27ff57bdd50c4891ecc78253d778b6f"
+        },
+        "Meshy_AI_Little_Soccer_Star_20261218_texture_fbx/Meshy_AI_Little_Soccer_Star_20261218_texture_roughness.png": {
+          "bytes": 1139046,
+          "sha256": "db112bf944616903f0a088073cf6f5e09fc62101810027f11233acac1dc40033"
+        }
+      }
+    },
+    "v2/Bolinha.fbx": {
+      "character": "bolinha",
+      "sha256": "dde1165a7e3a297dd804c4e0f3fa0917658a955ed45d0a36784d116adbe17203",
+      "bytes": 62958235,
+      "actual_format": "ZIP (exportação Meshy AI) com .fbx + texturas; modelo em T-pose",
+      "storage": "Git LFS",
+      "version": "v2 (branch modelos-fbx, commit 4a526c0)",
+      "contents": {
+        "Meshy_AI_Glowball_Grin_20261218_texture_fbx/Meshy_AI_Glowball_Grin_20261218_texture.fbx": {
+          "bytes": 54067292,
+          "sha256": "efcbb577320fbd8775a23c3cffb7ab9bd72df8a803d49fd8bd2d5b1142570031"
+        },
+        "Meshy_AI_Glowball_Grin_20261218_texture_fbx/Meshy_AI_Glowball_Grin_20261218_texture.png": {
+          "bytes": 4411393,
+          "sha256": "20651ec81ac1760ba836dfab694df857d40c9ac72df227dc490a913e57f42d97"
+        },
+        "Meshy_AI_Glowball_Grin_20261218_texture_fbx/Meshy_AI_Glowball_Grin_20261218_texture_metallic.png": {
+          "bytes": 19336,
+          "sha256": "2e94627d3be6f12b2a0fbcd7e9258ca4f2a529630f6a96e2f8ccb1b67f56bd81"
+        },
+        "Meshy_AI_Glowball_Grin_20261218_texture_fbx/Meshy_AI_Glowball_Grin_20261218_texture_normal.png": {
+          "bytes": 3243796,
+          "sha256": "1fb2804235c7edba9610bfc2caecb5e49692d2a18a42df6ace8cb5eeca1b2064"
+        },
+        "Meshy_AI_Glowball_Grin_20261218_texture_fbx/Meshy_AI_Glowball_Grin_20261218_texture_roughness.png": {
+          "bytes": 1215094,
+          "sha256": "f2990e0e6a41c917a2f6681fbdb503d197b5be92488f7b5bc910194951ce3ba7"
+        }
+      }
+    },
+    "v2/Luna.fbx": {
+      "character": "luna",
+      "sha256": "c454e101d0a0fec03eaf0b5481253c50eb4540557ec8267257b3b9381b8c94c7",
+      "bytes": 84828953,
+      "actual_format": "ZIP (exportação Meshy AI) com .fbx + texturas; modelo em T-pose",
+      "storage": "Git LFS",
+      "version": "v2 (branch modelos-fbx, commit 4a526c0)",
+      "contents": {
+        "Meshy_AI_Ponytail_Prodigy_20261218_texture_fbx/Meshy_AI_Ponytail_Prodigy_20261218_texture.fbx": {
+          "bytes": 73875500,
+          "sha256": "72c332c1a1602d98df3ad73a3d20339bdad749ac3f74a9e807e1bedbd1c03379"
+        },
+        "Meshy_AI_Ponytail_Prodigy_20261218_texture_fbx/Meshy_AI_Ponytail_Prodigy_20261218_texture.png": {
+          "bytes": 5188388,
+          "sha256": "c8ed528fb65cd944fcd32513cc4e34488dc083ac42d2c8e1cd6454a72030ccd7"
+        },
+        "Meshy_AI_Ponytail_Prodigy_20261218_texture_fbx/Meshy_AI_Ponytail_Prodigy_20261218_texture_metallic.png": {
+          "bytes": 48078,
+          "sha256": "e58fbda506b8d95c464f6b85e9a8a363699c0a645f87e0f41a6ed4b498efa1c8"
+        },
+        "Meshy_AI_Ponytail_Prodigy_20261218_texture_fbx/Meshy_AI_Ponytail_Prodigy_20261218_texture_normal.png": {
+          "bytes": 4312132,
+          "sha256": "9995c5a149f2c1e8a0b537f1f77d918e791205bc3d488b52a7a46d635f44de8a"
+        },
+        "Meshy_AI_Ponytail_Prodigy_20261218_texture_fbx/Meshy_AI_Ponytail_Prodigy_20261218_texture_roughness.png": {
+          "bytes": 1403471,
+          "sha256": "b739417e128e9f2fe06bb4910814117f278424920af693394eecfbb6cd5ddeae"
+        }
+      }
+    },
+    "v2/Robot.fbx": {
+      "character": "robo",
+      "sha256": "edafb948cb65a129dc98094b87e85d3e5be6064bb984c1915e6167509bf37a7c",
+      "bytes": 52045053,
+      "actual_format": "ZIP (exportação Meshy AI) com .fbx + texturas; modelo em T-pose",
+      "storage": "Git LFS",
+      "version": "v2 (branch modelos-fbx, commit 4a526c0)",
+      "contents": {
+        "Meshy_AI_Glowbot_20261218_texture_fbx/Meshy_AI_Glowbot_20261218_texture.fbx": {
+          "bytes": 40615612,
+          "sha256": "a5472d1c61323fd27fe03457f151bafc556de5819bc66badac8fa82698e00bb4"
+        },
+        "Meshy_AI_Glowbot_20261218_texture_fbx/Meshy_AI_Glowbot_20261218_texture.png": {
+          "bytes": 5770145,
+          "sha256": "ad3feb2b28d156f211689f49011259f4bbf4ea3c07d7021b3f1a754d9dbb5511"
+        },
+        "Meshy_AI_Glowbot_20261218_texture_fbx/Meshy_AI_Glowbot_20261218_texture_metallic.png": {
+          "bytes": 31936,
+          "sha256": "c06bea874a180793d1c3a31bae0a308cc6007d5407d960d8886da9ef66d0d89f"
+        },
+        "Meshy_AI_Glowbot_20261218_texture_fbx/Meshy_AI_Glowbot_20261218_texture_normal.png": {
+          "bytes": 4262130,
+          "sha256": "92f5153f95f0a115684f4ca4044631e318b549a8be24435623911f73146fafe7"
+        },
+        "Meshy_AI_Glowbot_20261218_texture_fbx/Meshy_AI_Glowbot_20261218_texture_roughness.png": {
+          "bytes": 1364026,
+          "sha256": "49b0cd83ef28f42d3c9728d17fb7d4cf2fc7992e9a19024aac07061089d0e701"
+        }
+      }
+    },
+    "v2/Max.fbx": {
+      "character": "max",
+      "sha256": "078480c23eb984a238545a8142f46cb03e1dde617919b09dbb1507330b4471b7",
+      "bytes": 43855841,
+      "actual_format": "ZIP (exportação Meshy AI) com .fbx + texturas; modelo em T-pose",
+      "storage": "Git LFS",
+      "version": "v2 (branch modelos-fbx, commit 4a526c0)",
+      "contents": {
+        "Meshy_AI_Ethan_20261218_texture_fbx/Meshy_AI_Ethan_20261218_texture.fbx": {
+          "bytes": 32205516,
+          "sha256": "1ee23de477fc8fce0ce7bbbd44424f06678ae359cd0607fb27bb9f8b58cb050d"
+        },
+        "Meshy_AI_Ethan_20261218_texture_fbx/Meshy_AI_Ethan_20261218_texture.png": {
+          "bytes": 6303095,
+          "sha256": "e64c07bdde6502cf7dab8176acfa0cc50eb4db643ca22bb45bebd1d06a44647a"
+        },
+        "Meshy_AI_Ethan_20261218_texture_fbx/Meshy_AI_Ethan_20261218_texture_metallic.png": {
+          "bytes": 37623,
+          "sha256": "90ea5ba232e13590013ae27f252da48c1333f4120649b3ab55631a187cdc8c11"
+        },
+        "Meshy_AI_Ethan_20261218_texture_fbx/Meshy_AI_Ethan_20261218_texture_normal.png": {
+          "bytes": 4167481,
+          "sha256": "02e1618844feaa4bc09050b9a19201ca57a41336a4194667d75789291d62d916"
+        },
+        "Meshy_AI_Ethan_20261218_texture_fbx/Meshy_AI_Ethan_20261218_texture_roughness.png": {
+          "bytes": 1140962,
+          "sha256": "eb2c01b654b1e0fac97d512e1b0722278c121839468e2fb3e9ea0f43d704114a"
+        }
+      }
+    },
+    "v2/Professor Leo.fbx": {
+      "character": "professor_leo",
+      "sha256": "3796cc91e0a978e0ff51193697655a5a38947a882255e22585abfd62ddd49ee9",
+      "bytes": 42521045,
+      "actual_format": "ZIP (exportação Meshy AI) com .fbx + texturas; modelo em T-pose",
+      "storage": "Git LFS",
+      "version": "v2 (branch modelos-fbx, commit 4a526c0)",
+      "contents": {
+        "Meshy_AI_Coach_Carter_20261218_texture_fbx/Meshy_AI_Coach_Carter_20261218_texture.fbx": {
+          "bytes": 30466444,
+          "sha256": "c081fb10bacec499c447d142de818a2d80879b4ea8b93ee998b7d62818c7f4d8"
+        },
+        "Meshy_AI_Coach_Carter_20261218_texture_fbx/Meshy_AI_Coach_Carter_20261218_texture.png": {
+          "bytes": 6456392,
+          "sha256": "7dff222d2217bac1d0ca731fb13c0e32cebcf6963f852d70380cade559140acf"
+        },
+        "Meshy_AI_Coach_Carter_20261218_texture_fbx/Meshy_AI_Coach_Carter_20261218_texture_metallic.png": {
+          "bytes": 27912,
+          "sha256": "cb80cb70f5025f95b04389cce17dfd01115a1a4aedabd4ff6c9af004e87b6601"
+        },
+        "Meshy_AI_Coach_Carter_20261218_texture_fbx/Meshy_AI_Coach_Carter_20261218_texture_normal.png": {
+          "bytes": 4434943,
+          "sha256": "8119c9c322a085a1d75f5e171b9752e52c83ca8319f1c519cdd188c0ffe0728a"
+        },
+        "Meshy_AI_Coach_Carter_20261218_texture_fbx/Meshy_AI_Coach_Carter_20261218_texture_roughness.png": {
+          "bytes": 1134050,
+          "sha256": "c0b5902ca583a86ff88726d708433a984e4caf8eb1db1219c76ccb45b18c068e"
+        }
+      }
+    },
+    "v2/Tico.fbx": {
+      "character": "tico",
+      "sha256": "562aa3f3084e643eac42e78abdab7ade7c43ab0359ee14f87292a95de761b8b1",
+      "bytes": 51025230,
+      "actual_format": "ZIP (exportação Meshy AI) com .fbx + texturas; modelo em T-pose",
+      "storage": "Git LFS",
+      "version": "v2 (branch modelos-fbx, commit 4a526c0)",
+      "contents": {
+        "Meshy_AI_Goalkeeper_Grin_20261218_texture_fbx/Meshy_AI_Goalkeeper_Grin_20261218_texture.fbx": {
+          "bytes": 38015148,
+          "sha256": "531732a7ebb72e6738f5871ea98955ce27fddc0afda7b6c0a9d0b1e9e3eea482"
+        },
+        "Meshy_AI_Goalkeeper_Grin_20261218_texture_fbx/Meshy_AI_Goalkeeper_Grin_20261218_texture.png": {
+          "bytes": 6710686,
+          "sha256": "7ca15a94948439c60f124289a4b4ff1f9b5c759db1bfc22e56e4052941571d28"
+        },
+        "Meshy_AI_Goalkeeper_Grin_20261218_texture_fbx/Meshy_AI_Goalkeeper_Grin_20261218_texture_metallic.png": {
+          "bytes": 23825,
+          "sha256": "7ed1687c2dcbe41904f3f1aa6e6544267f49ac4a21745222ec3f05536f5bdf08"
+        },
+        "Meshy_AI_Goalkeeper_Grin_20261218_texture_fbx/Meshy_AI_Goalkeeper_Grin_20261218_texture_normal.png": {
+          "bytes": 5024240,
+          "sha256": "e3ef7224456c7ca1335286a2bb0c0708972463eaa3b4d0ceadf3c8275f5e7550"
+        },
+        "Meshy_AI_Goalkeeper_Grin_20261218_texture_fbx/Meshy_AI_Goalkeeper_Grin_20261218_texture_roughness.png": {
+          "bytes": 1249967,
+          "sha256": "0b80ae2813ea816111913915729fc955fa7e508bfef5090bd646240c7e7406b9"
+        }
+      }
     }
-  }
+  },
+  "notes": "v1 = primeiros arquivos (Rody/Bolinha com braços colados ao corpo). v2 = pacote de 7 modelos em T-pose. Ambos preservados como originais imutáveis."
 }

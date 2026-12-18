@@ -1,10 +1,7 @@
-name: Pipeline de modelos (preparar, rigar, testar poses)
+name: Pipeline de modelos (MANUAL; baixa ~500 MB de LFS)
 
 on:
   workflow_dispatch:
-  push:
-    branches: ["claude/**"]
-    paths: ["engine/model_prep.py", "engine/rig_auto.py", "engine/pose_test.py", ".github/workflows/model-pipeline.yml"]
 
 permissions:
   contents: read
@@ -30,10 +27,12 @@ jobs:
       - name: Preparar, rigar e testar poses (Rody e Bolinha)
         run: |
           B="${{ steps.blender.outputs.bin }}"; mkdir -p out
-          for p in "rody Rody humanoid" "bolinha Bolinha ball"; do set -- $p
-            "$B" -b -noaudio --python engine/model_prep.py -- --char $1 --src models_source/$2.fbx --out out/$1
-            "$B" -b -noaudio --python engine/rig_auto.py -- --char $1 --type $3 --blend out/$1/$1_prep.blend --out out/$1
-            "$B" -b -noaudio --python engine/pose_test.py -- --blend out/$1/$1_rigged.blend --out out/$1 --type $3
+          for p in "rody Rody humanoid" "bolinha Bolinha ball" "luna Luna humanoid" "robo Robot humanoid" "max Max humanoid" "professor_leo Professor\ Leo humanoid" "tico Tico humanoid"; do
+            eval set -- $p
+            mkdir -p "out/$1"
+            "$B" -b -noaudio --python engine/model_prep.py -- --char $1 --src "models_source/v2/$2.fbx" --out out/$1 --target-tris 80000
+            "$B" -b -noaudio --python engine/rig_v2.py -- --char $1 --type $3 --blend out/$1/$1_prep.blend --out out/$1
+            "$B" -b -noaudio --python engine/pose_test2.py -- --blend out/$1/$1_rigged.blend --out out/$1
           done
           rm -f out/*/*_prep.blend
       - uses: actions/upload-artifact@v4

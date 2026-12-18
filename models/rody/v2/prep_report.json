@@ -1,0 +1,64 @@
+{
+  "character": "rody",
+  "source": "models_source/v2/Rody.fbx",
+  "source_sha256": "e20cde49f5264a0e72f575c5ffad7f79d5c27e69a8484f856cc42c9d352b5c7e",
+  "original": {
+    "tris": 763826,
+    "verts": 381885,
+    "bbox_min": [
+      -0.8077,
+      -0.2454,
+      -0.9515
+    ],
+    "bbox_max": [
+      0.807,
+      0.2447,
+      0.9518
+    ],
+    "size": [
+      1.6146,
+      0.4901,
+      1.9033
+    ],
+    "has_uv": true,
+    "signed_volume": 0.12451,
+    "connected_components": 1,
+    "largest_components": [
+      381885
+    ],
+    "negative_scale": false,
+    "rotation_euler_deg": [
+      -0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "derived": {
+    "tris": 80000,
+    "verts": 39972,
+    "bbox_min": [
+      -0.8073,
+      -0.2452,
+      -0.0
+    ],
+    "bbox_max": [
+      0.8073,
+      0.2452,
+      1.9034
+    ],
+    "size": [
+      1.6147,
+      0.4904,
+      1.9034
+    ],
+    "has_uv": true,
+    "signed_volume": 0.12443,
+    "decimate_ratio": 0.10474,
+    "connected_components": 1
+  },
+  "outputs": {
+    "rody_preview.glb": 2608228,
+    "rody_prep.blend": 14994088
+  },
+  "seconds": 15.4
+}

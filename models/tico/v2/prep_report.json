@@ -1,0 +1,64 @@
+{
+  "character": "tico",
+  "source": "models_source/v2/Tico.fbx",
+  "source_sha256": "562aa3f3084e643eac42e78abdab7ade7c43ab0359ee14f87292a95de761b8b1",
+  "original": {
+    "tris": 877942,
+    "verts": 438955,
+    "bbox_min": [
+      -0.842,
+      -0.2456,
+      -0.9524
+    ],
+    "bbox_max": [
+      0.8425,
+      0.2432,
+      0.9507
+    ],
+    "size": [
+      1.6845,
+      0.4889,
+      1.9031
+    ],
+    "has_uv": true,
+    "signed_volume": 0.13635,
+    "connected_components": 1,
+    "largest_components": [
+      438955
+    ],
+    "negative_scale": false,
+    "rotation_euler_deg": [
+      -0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "derived": {
+    "tris": 80000,
+    "verts": 39984,
+    "bbox_min": [
+      -0.8424,
+      -0.2446,
+      0.0
+    ],
+    "bbox_max": [
+      0.8421,
+      0.2445,
+      1.9033
+    ],
+    "size": [
+      1.6845,
+      0.489,
+      1.9032
+    ],
+    "has_uv": true,
+    "signed_volume": 0.13624,
+    "decimate_ratio": 0.09112,
+    "connected_components": 1
+  },
+  "outputs": {
+    "tico_preview.glb": 2641640,
+    "tico_prep.blend": 15894744
+  },
+  "seconds": 21.1
+}

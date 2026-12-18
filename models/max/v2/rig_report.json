@@ -1,0 +1,25 @@
+{
+  "character": "max",
+  "rig_type": "humanoid",
+  "landmarks": {
+    "H": 1.9002,
+    "za": 1.3244,
+    "ya": 0.0304,
+    "wt": 0.168,
+    "sx": 0.1428,
+    "ex": 0.449,
+    "wx": 0.6871,
+    "xmax": 0.8232,
+    "crotch": 0.5857,
+    "lx": 0.1289,
+    "hip_z": 0.6427,
+    "knee_z": 0.4116,
+    "ank_z": 0.1425,
+    "ytoe": -0.2079,
+    "yheel": 0.1105,
+    "neck_z": 1.3909
+  },
+  "bones": 20,
+  "unweighted_vertices": 0,
+  "verts": 39988
+}

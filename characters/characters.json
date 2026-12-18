@@ -6,7 +6,8 @@
     "Nenhum campo de aparência, uniforme ou proporção pode ser alterado sem autorização explícita do responsável (ver CLAUDE.md e governance/AUTHORIZATIONS.md).",
     "Proporções (altura em cabeças, razão cabeça/corpo, etc.) ainda NÃO foram medidas nem aprovadas: ficam como 'pending_model_sheet' até a etapa de model sheet ser aprovada.",
     "TODOS os personagens precisam ter perna dominante definida (regra do responsável, 2026-12-18). Apenas o Rody está definido; os demais ficam 'pending_user_definition' e NÃO podem ser animados até o responsável decidir. Nada foi presumido.",
-    "Lateralidade de futebol (dominant_leg): left | right | ambidextrous | pending_user_definition; é distinta de dominant_hand. Nome oficial do personagem robô: 'Robot' (id permanente 'robo')."
+    "Lateralidade de futebol (dominant_leg): left | right | ambidextrous | pending_user_definition; é distinta de dominant_hand. Nome oficial do personagem robô: 'Robot' (id permanente 'robo').",
+    "Alturas: não informadas; o piloto usa valores PROVISÓRIOS (Rody 1,30 m; Bolinha 0,90 m), configuráveis pelo aplicativo."
   ],
   "canonical_cast": [
     "rody",
@@ -48,19 +49,19 @@
         "notes": "Voz não definida. Nenhuma voz será escolhida sem aprovação."
       },
       "model_3d": {
-        "status": "derived_prepared_rig_partial_not_approved",
-        "path": "models/rody/",
-        "source": "models_source/Rody.fbx",
-        "issues": [
-          "60k tris derivado; rig humanoide: pernas/tronco/cabeça ok; braços inutilizáveis (mãos fundidas ao calção)",
-          "fidelidade visual ainda NÃO aprovada",
-          "expressões faciais não iniciadas"
-        ],
+        "status": "v2_rigged_not_approved",
+        "path": "models/rody/v2/",
+        "source": "models_source/v2/Rody.fbx",
         "derived": {
-          "glb_preview": "models/rody/rody_preview.glb",
-          "rigged_blend": "models/rody/rody_rigged.blend",
-          "reports": "models/rody/prep_report.json, rig_report.json"
-        }
+          "rigged_blend": "models/rody/v2/rody_rigged.blend",
+          "glb_preview": "models/rody/v2/rody_preview.glb",
+          "reports": "prep_report.json, rig_report.json"
+        },
+        "rig": "T-pose; esqueleto gerado e testado (pose A, chute, corrida, braços para cima)",
+        "pending": [
+          "aprovação visual do proprietário",
+          "expressões faciais/boca (malha única, sem boca separada)"
+        ]
       },
       "dominant_leg": "left",
       "dominant_hand": "left"
@@ -88,19 +89,19 @@
         "notes": "Voz não definida."
       },
       "model_3d": {
-        "status": "derived_prepared_rigged_not_approved",
-        "path": "models/bolinha/",
-        "source": "models_source/Bolinha.fbx",
-        "issues": [
-          "rig de bola testado com braços; pernas precisam de teste com movimento real",
-          "fidelidade visual ainda NÃO aprovada (brilho dourado ausente no modelo)",
-          "expressões faciais não iniciadas"
-        ],
+        "status": "v2_rigged_not_approved",
+        "path": "models/bolinha/v2/",
+        "source": "models_source/v2/Bolinha.fbx",
         "derived": {
-          "glb_preview": "models/bolinha/bolinha_preview.glb",
-          "rigged_blend": "models/bolinha/bolinha_rigged.blend",
-          "reports": "models/bolinha/prep_report.json, rig_report.json"
-        }
+          "rigged_blend": "models/bolinha/v2/bolinha_rigged.blend",
+          "glb_preview": "models/bolinha/v2/bolinha_preview.glb",
+          "reports": "prep_report.json, rig_report.json"
+        },
+        "rig": "esqueleto de bola testado (chute, corrida; braços acima de ~45° amassam levemente a esfera)",
+        "pending": [
+          "aprovação visual do proprietário",
+          "expressões faciais/boca (malha única, sem boca separada)"
+        ]
       },
       "dominant_leg": "pending_user_definition",
       "dominant_hand": "pending_user_definition"
@@ -129,8 +130,19 @@
         "notes": "Voz não definida (pode ser sintética; decisão do responsável)."
       },
       "model_3d": {
-        "status": "not_started",
-        "path": "models/robo/"
+        "status": "v2_rigged_not_approved",
+        "path": "models/robo/v2/",
+        "source": "models_source/v2/Robot.fbx",
+        "derived": {
+          "rigged_blend": "models/robo/v2/robo_rigged.blend",
+          "glb_preview": "models/robo/v2/robo_preview.glb",
+          "reports": "prep_report.json, rig_report.json"
+        },
+        "rig": "T-pose; esqueleto gerado e testado (pose A, chute, corrida, braços para cima)",
+        "pending": [
+          "aprovação visual do proprietário",
+          "expressões faciais/boca (malha única, sem boca separada)"
+        ]
       },
       "dominant_leg": "pending_user_definition",
       "dominant_hand": "pending_user_definition"
@@ -159,8 +171,19 @@
         "notes": "Voz não definida."
       },
       "model_3d": {
-        "status": "not_started",
-        "path": "models/max/"
+        "status": "v2_rigged_not_approved",
+        "path": "models/max/v2/",
+        "source": "models_source/v2/Max.fbx",
+        "derived": {
+          "rigged_blend": "models/max/v2/max_rigged.blend",
+          "glb_preview": "models/max/v2/max_preview.glb",
+          "reports": "prep_report.json, rig_report.json"
+        },
+        "rig": "T-pose; esqueleto gerado e testado (pose A, chute, corrida, braços para cima)",
+        "pending": [
+          "aprovação visual do proprietário",
+          "expressões faciais/boca (malha única, sem boca separada)"
+        ]
       },
       "dominant_leg": "pending_user_definition",
       "dominant_hand": "pending_user_definition"
@@ -188,8 +211,19 @@
         "notes": "Voz não definida."
       },
       "model_3d": {
-        "status": "not_started",
-        "path": "models/professor_leo/"
+        "status": "v2_rigged_not_approved",
+        "path": "models/professor_leo/v2/",
+        "source": "models_source/v2/Professor Leo.fbx",
+        "derived": {
+          "rigged_blend": "models/professor_leo/v2/professor_leo_rigged.blend",
+          "glb_preview": "models/professor_leo/v2/professor_leo_preview.glb",
+          "reports": "prep_report.json, rig_report.json"
+        },
+        "rig": "T-pose; esqueleto gerado e testado (pose A, chute, corrida, braços para cima)",
+        "pending": [
+          "aprovação visual do proprietário",
+          "expressões faciais/boca (malha única, sem boca separada)"
+        ]
       },
       "dominant_leg": "pending_user_definition",
       "dominant_hand": "pending_user_definition"
@@ -217,8 +251,19 @@
         "notes": "Voz não definida."
       },
       "model_3d": {
-        "status": "not_started",
-        "path": "models/luna/"
+        "status": "v2_rigged_not_approved",
+        "path": "models/luna/v2/",
+        "source": "models_source/v2/Luna.fbx",
+        "derived": {
+          "rigged_blend": "models/luna/v2/luna_rigged.blend",
+          "glb_preview": "models/luna/v2/luna_preview.glb",
+          "reports": "prep_report.json, rig_report.json"
+        },
+        "rig": "T-pose; esqueleto gerado e testado (pose A, chute, corrida, braços para cima)",
+        "pending": [
+          "aprovação visual do proprietário",
+          "expressões faciais/boca (malha única, sem boca separada)"
+        ]
       },
       "dominant_leg": "pending_user_definition",
       "dominant_hand": "pending_user_definition"
@@ -246,8 +291,19 @@
         "notes": "Voz não definida."
       },
       "model_3d": {
-        "status": "not_started",
-        "path": "models/tico/"
+        "status": "v2_rigged_not_approved",
+        "path": "models/tico/v2/",
+        "source": "models_source/v2/Tico.fbx",
+        "derived": {
+          "rigged_blend": "models/tico/v2/tico_rigged.blend",
+          "glb_preview": "models/tico/v2/tico_preview.glb",
+          "reports": "prep_report.json, rig_report.json"
+        },
+        "rig": "T-pose; esqueleto gerado e testado (pose A, chute, corrida, braços para cima)",
+        "pending": [
+          "aprovação visual do proprietário",
+          "expressões faciais/boca (malha única, sem boca separada)"
+        ]
       },
       "dominant_leg": "pending_user_definition",
       "dominant_hand": "pending_user_definition"
