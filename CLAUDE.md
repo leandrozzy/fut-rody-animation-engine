@@ -27,6 +27,11 @@ Rody, Bolinha, Luna, Robô, Max, Professor Leo e Tico (goleiro). Cadastro em `ch
 - Antes de qualquer trabalho de produção, e em CI, rodar `python3 -I tools/refs.py verify`. Divergência = parar e avisar.
 - Trabalho derivado (recortes, model sheets, texturas) vai para pastas próprias, nunca sobre os originais. Novas referências entram como **novos arquivos** (`tools/refs.py add`, que só acrescenta ao manifesto) e novo registro, com aprovação. Cópias limpas/editadas ficam em `derived/`.
 
+## Modelos 3D recebidos
+- `models_source/**` (e `models_source/MANIFEST.json`) são **originais imutáveis** entregues pelo responsável, guardados com Git LFS e verificados por SHA-256 (`tools/refs.py verify`). Nunca editar nem renomear; trabalho derivado vai para `models/`.
+- Os arquivos `.fbx` de lá são pacotes **ZIP do Meshy AI** (fbx + texturas). Modelos de IA recebidos são **material bruto**: malha única de ~1 milhão de polígonos, sem rig, e **não aprovados** em fidelidade. Não usar em episódio sem retopologia/rig e aprovação do responsável.
+- Confirmar a licença/plano de geração antes de uso comercial; nunca contratar serviço pago.
+
 ## Honestidade e resultados
 - **Não inventar resultados.** Só afirmar que algo funciona se foi executado e verificado; mostrar falhas como falhas, com a saída real.
 - Distinguir sempre: *executado e verificado* / *escrito mas não executado* / *não feito*.

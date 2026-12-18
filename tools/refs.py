@@ -130,6 +130,20 @@ def cmd_verify():
                 errors.append(f"{cid}: referência inexistente {r}")
             elif Path(r).relative_to("references/originals").as_posix() not in man:
                 errors.append(f"{cid}: referência fora do manifesto {r}")
+    mm = ROOT / "models_source" / "MANIFEST.json"
+    if mm.exists():
+        for name, meta in json.loads(mm.read_text(encoding="utf-8"))["files"].items():
+            p = ROOT / "models_source" / name
+            if not p.is_file():
+                errors.append(f"MODELO AUSENTE: {name}")
+                continue
+            head = p.read_bytes()[:200]
+            if head.startswith(b"version https://git-lfs"):  # checkout sem LFS: comparar o oid do ponteiro
+                ok = f"oid sha256:{meta['sha256']}".encode() in p.read_bytes()
+            else:
+                ok = sha256(p) == meta["sha256"]
+            if not ok:
+                errors.append(f"MODELO ALTERADO: {name}")
     rody = reg["characters"].get("rody", {})
     lt = rody.get("locked_traits", {})
     if lt.get("dominant_leg") != "left" or lt.get("handedness") != "left":

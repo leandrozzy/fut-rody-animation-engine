@@ -47,8 +47,14 @@
         "notes": "Voz não definida. Nenhuma voz será escolhida sem aprovação."
       },
       "model_3d": {
-        "status": "not_started",
-        "path": "models/rody/"
+        "status": "source_received_not_approved",
+        "path": "models/rody/",
+        "source": "models_source/Rody.fbx",
+        "issues": [
+          "malha estática única com ~953 mil polígonos (inviável para animar/renderizar episódios)",
+          "sem esqueleto/rig e sem animação",
+          "fidelidade às referências NÃO aprovada"
+        ]
       },
       "dominant_leg": "left"
     },
@@ -75,8 +81,14 @@
         "notes": "Voz não definida."
       },
       "model_3d": {
-        "status": "not_started",
-        "path": "models/bolinha/"
+        "status": "source_received_not_approved",
+        "path": "models/bolinha/",
+        "source": "models_source/Bolinha.fbx",
+        "issues": [
+          "malha estática única com ~831 mil polígonos (inviável para animar/renderizar episódios)",
+          "sem esqueleto/rig e sem animação",
+          "fidelidade às referências NÃO aprovada"
+        ]
       },
       "dominant_leg": "pending_user_definition"
     },

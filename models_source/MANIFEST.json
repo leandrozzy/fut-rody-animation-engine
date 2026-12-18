@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "origin": "Entregues pelo responsável; gerados por Meshy AI (a partir das referências). Licença/plano de geração: PENDENTE de confirmação pelo responsável.",
+  "files": {
+    "Rody.fbx": {
+      "character": "rody",
+      "sha256": "69bbccbaa72d8f0a537e7ced9768757a20b24ded2f2104f3ab468afb274967e5",
+      "bytes": 58988112,
+      "actual_format": "ZIP (exportação Meshy AI) contendo .fbx + texturas PNG; a extensão .fbx do arquivo é enganosa",
+      "storage": "Git LFS",
+      "contents": {
+        "Meshy_AI_Little_Soccer_Star_20261218_texture_fbx/Meshy_AI_Little_Soccer_Star_20261218_texture.fbx": {
+          "bytes": 47023212,
+          "sha256": "016886c9a9fb62c0450d107e8b2a4368fea4be87e7630dea15e645a918433394"
+        },
+        "Meshy_AI_Little_Soccer_Star_20261218_texture_fbx/Meshy_AI_Little_Soccer_Star_20261218_texture.png": {
+          "bytes": 6158862,
+          "sha256": "4b28322a867b037b51333c44559fadd6ee4b53aa3af01f78cd4755650d8394ae"
+        },
+        "Meshy_AI_Little_Soccer_Star_20261218_texture_fbx/Meshy_AI_Little_Soccer_Star_20261218_texture_metallic.png": {
+          "bytes": 27456,
+          "sha256": "7f3c373c9f611561df6175d5d94489e88d2f396458ed54b6dde9e757b0bc4a88"
+        },
+        "Meshy_AI_Little_Soccer_Star_20261218_texture_fbx/Meshy_AI_Little_Soccer_Star_20261218_texture_normal.png": {
+          "bytes": 4471080,
+          "sha256": "9780cb03de4c3074824e7772dc0a9bc45dbe0bda2ece247057250b5a14599b4b"
+        },
+        "Meshy_AI_Little_Soccer_Star_20261218_texture_fbx/Meshy_AI_Little_Soccer_Star_20261218_texture_roughness.png": {
+          "bytes": 1306078,
+          "sha256": "9cd9fdffe0e7e87cf041fa6480ba08d97eb0245f78a0dae3204c90ab9de604a1"
+        }
+      },
+      "inspection_blender_4.2.9": {
+        "meshes": 1,
+        "polygons": 953536,
+        "vertices": 476670,
+        "armature": false,
+        "animations": false,
+        "materials": 1,
+        "textures_2048": [
+          "cor",
+          "metálico",
+          "normal",
+          "rugosidade"
+        ],
+        "height_units_z": [
+          -0.951,
+          0.95
+        ],
+        "note": "malha única estática de altíssima densidade; sem esqueleto, sem animação, sem separação de partes; escala normalizada (não é altura real)"
+      }
+    },
+    "Bolinha.fbx": {
+      "character": "bolinha",
+      "sha256": "b5ab4a7ca87c9a1afb8384601e0b044fdbd4c807fa881aa250ec0a25cd4a4e42",
+      "bytes": 48580384,
+      "actual_format": "ZIP (exportação Meshy AI) contendo .fbx + texturas PNG; a extensão .fbx do arquivo é enganosa",
+      "storage": "Git LFS",
+      "contents": {
+        "Meshy_AI_Glowkick_Mascot_20261218_texture_fbx/Meshy_AI_Glowkick_Mascot_20261218_texture.fbx": {
+          "bytes": 39577436,
+          "sha256": "15f701058b4044cf8bb6edf0f5cb1516199e2a81909b09e5d35946bc4cec6844"
+        },
+        "Meshy_AI_Glowkick_Mascot_20261218_texture_fbx/Meshy_AI_Glowkick_Mascot_20261218_texture.png": {
+          "bytes": 4335960,
+          "sha256": "35a19e855e3d4ed8fa54c9ce94bd0bfc0850d39f0524dc3bec26455a4eb1a652"
+        },
+        "Meshy_AI_Glowkick_Mascot_20261218_texture_fbx/Meshy_AI_Glowkick_Mascot_20261218_texture_metallic.png": {
+          "bytes": 38873,
+          "sha256": "517f8111df4fd8939fcb118acba5d4ea282ebd8c497330a3a55282050ce76e5e"
+        },
+        "Meshy_AI_Glowkick_Mascot_20261218_texture_fbx/Meshy_AI_Glowkick_Mascot_20261218_texture_normal.png": {
+          "bytes": 3350741,
+          "sha256": "256ab501c1b03aaf6afceb5d13b89aeef38157cc3ddd0dfbce739405eee3c748"
+        },
+        "Meshy_AI_Glowkick_Mascot_20261218_texture_fbx/Meshy_AI_Glowkick_Mascot_20261218_texture_roughness.png": {
+          "bytes": 1276010,
+          "sha256": "9493126227bccc31ad0ebe959f5e1cd8353cc695b40ae172843580afbe77fc7d"
+        }
+      },
+      "inspection_blender_4.2.9": {
+        "meshes": 1,
+        "polygons": 831306,
+        "vertices": 415363,
+        "armature": false,
+        "animations": false,
+        "materials": 1,
+        "textures_2048": [
+          "cor",
+          "metálico",
+          "normal",
+          "rugosidade"
+        ],
+        "height_units_z": [
+          -0.952,
+          0.951
+        ],
+        "note": "malha única estática de altíssima densidade; sem esqueleto, sem animação, sem separação de partes; escala normalizada (não é altura real)"
+      }
+    }
+  }
+}
