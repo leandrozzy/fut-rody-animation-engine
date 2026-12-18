@@ -305,7 +305,7 @@ def main():
             elif sp > 0.35: want = math.atan2(vel[0], -vel[1])
             else: want = yaw[c]
             kk = next((k for k in kicks if k["actor"] == c and abs(t - k["t_kick"]) < 0.5), None)
-            if kk and not (t >= cel.get(c, (1e9, 1e9))[0]): want = math.atan2(1.0, 0.0) if False else yaw[c]
+            if kk and not (t >= cel.get(c, (1e9, 1e9))[0]): want = yaw[c]
             d = (want - yaw[c] + math.pi) % (2 * math.pi) - math.pi; yaw[c] += d * min(1.0, 0.25 if sp > 0.35 else 0.12)
             amp = min(sp / 2.2, 1.0)
             phase[c] += (sp / (1.9 * ac.k / 0.684)) * 2 * math.pi / fps if sp > 0.2 else 0.0   # ciclo ~1,9 m
@@ -364,7 +364,7 @@ def main():
             sc.frame_set(fk); toe = ac.tail(f"foot.{ac.leg}"); start = np.array([toe.x, toe.y, max(r, toe.z + 0.02)])
             for fr in range(max(last_end, fk - 5), fk):
                 tgt = carry_pos(s["actor"], fr) if fr < fk - 0 else start; w = sm((fr - (fk - 5)) / 5.0)
-                prevp = P[fr - 1] if fr > 1 else start; p = prevp * (1 - w) + (start * w if fr == fk - 1 else tgt * (1 - w) + start * w) if False else (tgt * (1 - w) + start * w)
+                prevp = P[fr - 1] if fr > 1 else start; p = tgt * (1 - w) + start * w
                 P[fr] = p; Q[fr] = curq.copy()
             dist_prev = float(np.linalg.norm(P[fk - 1] - start)) if fk > 1 else 0.0
             T = s["t_arrive"] - s["t_kick"]
@@ -381,7 +381,7 @@ def main():
                 if fr <= N: P[fr] = pp; Q[fr] = qq
             fe = min(fk + nsteps_frames, N); prev = P[fe].copy(); curq = Q[fe].copy(); last_end = fe + 1
             checks["kicks"].append({"actor": s["actor"], "type": s["type"], "t": s["t_kick"], "frame": fk, "foot_bone": f"foot.{ac.leg}", "dominant_leg": ac.leg,
-                                    "foot_ball_distance_m": round(float(np.linalg.norm(np.array(ac.tail(f'foot.{ac.leg}')) - P[fk]) if False else (Vector(P[fk]) - ac.tail(f'foot.{ac.leg}')).length), 3),
+                                    "foot_ball_distance_m": round(float((Vector(P[fk]) - ac.tail(f'foot.{ac.leg}')).length), 3),
                                     "ball_prev_frame_distance_m": round(dist_prev, 3)})
             events.append({"t": s["t_kick"], "type": "kick" if s["type"] == "pass" else "shot", "actor": s["actor"]})
             if s["type"] == "shot":  # a bola continua na rede após a chegada
@@ -398,7 +398,7 @@ def main():
 
     # --- câmera (cortes secos; um objeto de câmera com chave em todo quadro)
     cam_d = bpy.data.cameras.new("cam"); cam = bpy.data.objects.new("camera", cam_d); sc.collection.objects.link(cam); sc.camera = cam
-    cam_d.sensor_fit = "VERTICAL" if False else "AUTO"; cam_d.clip_end = 400
+    cam_d.sensor_fit = "AUTO"; cam_d.clip_end = 400
     smooth_t = {}; shots = plan["shots"]
     def shot_params(sh, f):
         t = frame_t(f); b = Vector(P[f]); ro = Vector((*state["rody"][f - 1]["pos"], 0.9)); bo = Vector((*state["bolinha"][f - 1]["pos"], 0.8))
@@ -445,7 +445,7 @@ def main():
     sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.samples = a.samples; sc.cycles.use_adaptive_sampling = True
     sc.cycles.use_denoising = True; sc.cycles.denoiser = "OPENIMAGEDENOISE"; sc.cycles.max_bounces = 4; sc.cycles.diffuse_bounces = 2; sc.cycles.glossy_bounces = 2
     sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = fmt["width"], fmt["height"], a.scale
-    sc.view_settings.view_transform = "Filmic" if False else "AgX"; sc.render.image_settings.file_format = "PNG"; sc.render.use_motion_blur = True; sc.cycles.motion_blur_position = "CENTER"
+    sc.view_settings.view_transform = "AgX"; sc.render.image_settings.file_format = "PNG"; sc.render.use_motion_blur = True; sc.cycles.motion_blur_position = "CENTER"
     sc.render.motion_blur_shutter = 0.4
     A, B = (int(x) for x in a.render.split("-")) if a.render else (1, N)
     (out / "frames").mkdir(exist_ok=True); sc.render.filepath = str(out / "frames" / "f_"); sc.frame_start, sc.frame_end = A, B

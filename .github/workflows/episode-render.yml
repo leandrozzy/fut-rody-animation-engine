@@ -1,0 +1,107 @@
+name: Produzir episódio (render em shards + áudio + vídeo)
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["engine/pilot_build.py", "engine/audio_mix.py", "engine/tts.py", "episodes/*/plan.json", ".github/workflows/episode-render.yml", "voices/voices.json"]
+  workflow_dispatch:
+    inputs:
+      plan: {description: "Plano do episódio", default: "episodes/ep001_piloto/plan.json"}
+      samples: {description: "Amostras Cycles", default: "24"}
+      shards: {description: "Não alterar (12 shards de 30 quadros)", default: "12"}
+
+permissions:
+  contents: read
+
+env:
+  PLAN: ${{ inputs.plan || 'episodes/ep001_piloto/plan.json' }}
+  SAMPLES: ${{ inputs.samples || '24' }}
+
+jobs:
+  audio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificar referências imutáveis
+        run: python3 -I tools/refs.py verify
+      - name: Dependências (Piper, numpy, FFmpeg)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          python3 -m venv .venv && .venv/bin/pip install --quiet piper-tts numpy
+      - name: Modelos de voz (gratuitos)
+        run: engine/fetch_voices.sh "$RUNNER_TEMP/voices"
+      - name: Cache do Blender
+        uses: actions/cache@v4
+        with: {path: ~/.cache/fut-rody/blender, key: blender-4.2.9-linux-x64}
+      - name: Libs do Blender e instalação
+        id: blender
+        run: |
+          sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1
+          echo "bin=$(tools/setup_blender.sh)" >> "$GITHUB_OUTPUT"
+      - name: Validar cena (bola, chutes, perna dominante)
+        run: |
+          "${{ steps.blender.outputs.bin }}" -b -noaudio --python engine/pilot_build.py -- --plan "$PLAN" --out out --report-only | tee out_build.log
+          python3 -I - <<'PY'
+          import json
+          r = json.loads([l for l in open("out_build.log") if l.startswith("BUILD_REPORT")][0][13:])
+          assert r["ball_max_speed_ok"] and r["ball_teleports_gt_0.9m_per_frame"] == 0 and not r["ball_below_floor"], "validação da bola falhou"
+          assert r["kick_foot_is_dominant_leg"] and r["kick_contact_ok"], "chute fora da perna dominante/contato"
+          PY
+      - name: Áudio (falas, trilha, efeitos)
+        run: |
+          cd "$RUNNER_TEMP" && "$GITHUB_WORKSPACE/.venv/bin/python" -I "$GITHUB_WORKSPACE/engine/audio_mix.py" --plan "$GITHUB_WORKSPACE/$PLAN" \
+            --report "$GITHUB_WORKSPACE/out/build_report.json" --models "$RUNNER_TEMP/voices" --out "$GITHUB_WORKSPACE/out/audio"
+      - uses: actions/upload-artifact@v4
+        with: {name: episode-audio, path: out/, retention-days: 14}
+
+  render:
+    needs: audio
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: episode-audio, path: out}
+      - name: Cache do Blender
+        uses: actions/cache@v4
+        with: {path: ~/.cache/fut-rody/blender, key: blender-4.2.9-linux-x64}
+      - name: Blender
+        id: blender
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1
+          echo "bin=$(tools/setup_blender.sh)" >> "$GITHUB_OUTPUT"
+      - name: Renderizar quadros do shard (Cycles CPU)
+        run: |
+          A=$(( ${{ matrix.shard }} * 30 + 1 )); B=$(( A + 29 ))
+          "${{ steps.blender.outputs.bin }}" -b -noaudio --python engine/pilot_build.py -- --plan "$PLAN" --out out \
+            --audio out/audio/dialogue.json --render "$A-$B" --samples "$SAMPLES"
+      - uses: actions/upload-artifact@v4
+        with: {name: "frames-${{ matrix.shard }}", path: out/frames/, retention-days: 7}
+
+  compose:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: episode-audio, path: out}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "frames-*", path: out/frames, merge-multiple: true}
+      - name: Montar vídeo (H.264 + AAC)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          test "$(ls out/frames/f_*.png | wc -l)" -eq 360
+          mkdir -p out/video
+          ffmpeg -y -loglevel error -framerate 24 -i out/frames/f_%04d.png -i out/audio/mix.wav \
+            -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart -shortest out/video/ep001_piloto.mp4
+      - name: QA do vídeo
+        run: python3 qa/check_video.py out/video/ep001_piloto.mp4 --duration 15 --size 720x1280 --fps 24 --out out/video/qa_video.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: ep001-piloto-video, path: "out/video/\nout/build_report.json\nout/audio/audio_report.json", retention-days: 30}
