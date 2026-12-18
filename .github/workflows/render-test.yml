@@ -1,6 +1,10 @@
 name: Teste de renderização (manual)
 
 on:
+  # Gatilho extra só para validar na branch de desenvolvimento antes de existir na branch padrão.
+  push:
+    branches: ["claude/**"]
+    paths: ["engine/**", "qa/**", "tools/setup_blender.sh", ".github/workflows/render-test.yml"]
   workflow_dispatch:
     inputs:
       samples:
@@ -41,7 +45,7 @@ jobs:
       - name: Renderizar (Cycles CPU, headless)
         run: |
           "${{ steps.blender.outputs.bin }}" -b -noaudio --python engine/render_test.py -- \
-            --out out --samples "${{ inputs.samples }}" --frames "${{ inputs.frames }}"
+            --out out --samples "${{ inputs.samples || 32 }}" --frames "${{ inputs.frames || 24 }}"
 
       - name: Controle de qualidade
         run: |
