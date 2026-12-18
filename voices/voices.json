@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "provider": {"id": "piper", "kind": "local_open_source", "cost": "gratuito", "note": "Piper TTS (MIT). Modelos pt-BR baixados do repositório rhasspy/piper-voices. Todos os modelos pt-BR disponíveis são de voz masculina adulta; vozes infantis/femininas/robóticas abaixo são DERIVADAS por mudança de tom/efeito e são PROVISÓRIAS."},
+  "base_models": {
+    "faber":    {"file": "pt_BR-faber-medium.onnx",    "license": "CC0"},
+    "cadu":     {"file": "pt_BR-cadu-medium.onnx",     "license": "CC0"},
+    "jeff":     {"file": "pt_BR-jeff-medium.onnx",     "license": "CC0"},
+    "edresson": {"file": "pt_BR-edresson-low.onnx",    "license": "CC BY 4.0 (atribuição: Edresson Casanova)"}
+  },
+  "voices": [
+    {"id": "adulto_m_faber",  "label": "Adulto masculino — Faber",  "category": "adulto_masculino", "base": "faber",    "pitch": 1.0,  "speed": 1.0,  "effect": null, "status": "provisoria"},
+    {"id": "adulto_m_cadu",   "label": "Adulto masculino — Cadu",   "category": "adulto_masculino", "base": "cadu",     "pitch": 1.0,  "speed": 1.0,  "effect": null, "status": "provisoria"},
+    {"id": "adulto_m_jeff",   "label": "Adulto masculino — Jeff",   "category": "adulto_masculino", "base": "jeff",     "pitch": 1.0,  "speed": 1.0,  "effect": null, "status": "provisoria"},
+    {"id": "maduro_m_edresson","label": "Maduro — Edresson",        "category": "maduro",           "base": "edresson", "pitch": 0.94, "speed": 0.95, "effect": null, "status": "provisoria"},
+    {"id": "narrador_faber",  "label": "Narrador — Faber",          "category": "narrador",         "base": "faber",    "pitch": 0.93, "speed": 0.95, "effect": null, "status": "provisoria"},
+    {"id": "adolescente_m_jeff","label": "Adolescente masculino (derivada)", "category": "adolescente", "base": "jeff", "pitch": 1.18, "speed": 1.05, "effect": null, "status": "provisoria"},
+    {"id": "crianca_m_jeff",  "label": "Criança masculina (derivada)", "category": "crianca_masculina", "base": "jeff",   "pitch": 1.38, "speed": 1.08, "effect": null, "status": "provisoria"},
+    {"id": "crianca_m_cadu",  "label": "Criança masculina 2 (derivada)", "category": "crianca_masculina", "base": "cadu", "pitch": 1.34, "speed": 1.08, "effect": null, "status": "provisoria"},
+    {"id": "crianca_f_cadu",  "label": "Criança feminina (derivada)",  "category": "crianca_feminina",  "base": "cadu",   "pitch": 1.55, "speed": 1.06, "effect": null, "status": "provisoria"},
+    {"id": "adulta_f_faber",  "label": "Adulta feminina (derivada)",   "category": "adulto_feminino",   "base": "faber",  "pitch": 1.38, "speed": 1.0,  "effect": null, "status": "provisoria"},
+    {"id": "animada_bolinha", "label": "Personagem animado/divertido (derivada)", "category": "divertida", "base": "faber", "pitch": 1.62, "speed": 1.12, "effect": null, "status": "provisoria"},
+    {"id": "tecnologica_robo","label": "Voz tecnológica (derivada)",   "category": "tecnologica",       "base": "jeff",   "pitch": 1.05, "speed": 1.0,  "effect": "robot", "status": "provisoria"}
+  ],
+  "character_assignments": {
+    "_nota": "Atribuições PROVISÓRIAS do piloto. Voz permanente só após escolha do proprietário no aplicativo.",
+    "rody": "crianca_m_jeff", "bolinha": "animada_bolinha", "luna": null, "robo": "tecnologica_robo", "max": null, "professor_leo": null, "tico": null
+  }
+}
