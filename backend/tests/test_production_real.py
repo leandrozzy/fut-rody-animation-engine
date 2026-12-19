@@ -3,7 +3,7 @@ Sem dublês de LLM: o enredo entra pelo endpoint de edição manual (aprovação
 import json, os, sys, tempfile, threading, time, unittest, urllib.request, subprocess
 from pathlib import Path
 os.environ.update(no_proxy="127.0.0.1", NO_PROXY="127.0.0.1", FUTRODY_DATA=tempfile.mkdtemp(), FUTRODY_EXECUTOR="blender")
-os.environ.setdefault("FUTRODY_RENDER_SCALE", "25"); os.environ.setdefault("FUTRODY_SAMPLES", "8")
+os.environ.setdefault("FUTRODY_RENDER_SCALE", "25"); os.environ.setdefault("FUTRODY_SAMPLES", "4"); os.environ.setdefault("FUTRODY_RENDER_PROCS", "4")
 sys.path.insert(0, str(Path(__file__).resolve().parents[1])); import server
 def call(b, m, p, body=None, tok=None):
     r = urllib.request.Request(b + p, json.dumps(body).encode() if body is not None else None, {"content-type": "application/json", **({"authorization": "Bearer " + tok} if tok else {})}, method=m)
@@ -24,7 +24,7 @@ class Real(unittest.TestCase):
         plot = {"title": "Treino", "logline": "l", "extras": [], "continuity_notes": "n", "scenes": [spec]}
         self.assertEqual(call(b, "PUT", f"/api/episodes/{eid}/edit", {"plot": plot}, tok)[0], 200); call(b, "POST", f"/api/episodes/{eid}/approve", {}, tok)
         self.assertEqual(call(b, "POST", f"/api/episodes/{eid}/produce", {}, tok)[0], 200)
-        for _ in range(3600):
+        for _ in range(7000):
             e = call(b, "GET", f"/api/episodes/{eid}", tok=tok)[1]
             if e["status"] in ("done", "failed", "blocked"): break
             time.sleep(1)

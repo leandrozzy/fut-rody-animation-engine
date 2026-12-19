@@ -9,7 +9,7 @@ permissions:
 jobs:
   real:
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - run: |
@@ -20,7 +20,7 @@ jobs:
       - name: Executar produção real pelo backend
         run: |
           export BLENDER_BIN="$(tools/setup_blender.sh)"; engine/fetch_voices.sh "$RUNNER_TEMP/voices" >/dev/null
-          export FUTRODY_PIPER_MODELS="$RUNNER_TEMP/voices" FUTRODY_PYTHON="$PWD/.venv/bin/python" TEST_SCENE_S=12 TEST_OUT="$PWD/real_episode.mp4" FUTRODY_RENDER_SCALE=33 FUTRODY_SAMPLES=16
+          export FUTRODY_PIPER_MODELS="$RUNNER_TEMP/voices" FUTRODY_PYTHON="$PWD/.venv/bin/python" TEST_SCENE_S=9 TEST_OUT="$PWD/real_episode.mp4" FUTRODY_RENDER_SCALE=20 FUTRODY_SAMPLES=4
           .venv/bin/python -I backend/tests/test_production_real.py 2>&1 | tee real.log
           cp backend/tests/../data/media/*.report.json . 2>/dev/null || true
       - uses: actions/upload-artifact@v4

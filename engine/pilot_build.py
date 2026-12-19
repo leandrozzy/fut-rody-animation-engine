@@ -425,7 +425,7 @@ def main():
             if n.y > 0: n = -n
             return ctr + n * (max(2.6, d.length * 1.15 + 1.6)) + Vector((0, 0, 0.35)), ctr + Vector((0, 0, 0.1)), 40
         if k == "follow_ball":        # acompanha a bola de perto, pouco abaixo da altura do peito
-            fwd = (ro - bo); return Vector((b.x - 2.2, b.y - 3.0, 0.9)), Vector((b.x + 0.9, b.y + 0.3, 0.55)), 32
+            fwd = (ro - bo); cx = min(b.x - 2.2, g["goal_x"] - 3.2); return Vector((cx, b.y - 3.0, 0.9)), Vector((min(b.x + 0.9, g["goal_x"] - 0.8), b.y + 0.3, 0.55)), 32   # nunca atrás/dentro da rede
         if k == "side_wide": tgt = (ro + bo + b) / 3; return Vector((tgt.x + 0.5, -11.5, 2.3)), Vector((tgt.x, 0.3, 0.9)), 16
         if k == "low_medium": return Vector((b.x - 2.6, b.y - 3.6, 0.75)), Vector((b.x + 0.8, b.y + 0.2, 0.8)), 20
         if k == "behind_shooter": return Vector((ro.x - 3.4, ro.y - 1.2, 1.35)), Vector((g["goal_x"] - 0.5, 0.4, 0.75)), 19
